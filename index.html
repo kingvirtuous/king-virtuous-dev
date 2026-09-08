@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="kv.jpg">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-site-verification" content="tHGAMVHEs6tsTn5VaLjmtOa6ATIcy5KJice3ZcIn6SI" />
+    <title>King Virtuous — Web Developer & Graphics Designer</title>
+
+    
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #050505;
+            --bg-secondary: #0a0a0f;
+            --bg-surface: #0d0d14;
+            --bg-card: #0d0d14;
+            --border-color: #1a1a2e;
+            --text-primary: #e8e8f0;
+            --text-secondary: #8b949e;
+            --text-muted: #5a5a72;
+
+            --cyan: #00d4ff;
+            --purple: #a855f7;
+            --pink: #f472b6;
+            --green: #34d399;
+
+            --font-mono: 'JetBrains Mono', monospace;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+  
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--purple);
+        }
+
+        /* ============================================================
+                   BOOT SEQUENCE
+                   ============================================================ */
+        #boot-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #boot-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        #boot-log {
+            max-width: 600px;
+            width: 90%;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            line-height: 2;
+            color: var(--text-secondary);
+        }
+
+        #boot-log .line {
+            opacity: 0;
+            transform: translateY(8px);
+            animation: bootFadeIn 0.4s forwards;
+        }
+
+        #boot-log .line.success {
+            color: var(--green);
+        }
+        #boot-log .line.cyan {
+            color: var(--cyan);
+        }
+        #boot-log .line.purple {
+            color: var(--purple);
+        }
+
+        #boot-cursor {
+            display: inline-block;
+            width: 10px;
+            height: 18px;
+            background: var(--cyan);
+            animation: blink 0.8s step-end infinite;
+            vertical-align: text-bottom;
+            margin-left: 2px;
+        }
+
+        @keyframes bootFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* ============================================================
+                   WORKSPACE WRAPPER
+                   ============================================================ */
+        #workspace {
+            display: none;
+            flex-direction: column;
+            min-height: 100vh;
+            background: var(--bg-primary);
+        }
+
+        #workspace.visible {
+            display: flex;
+        }
+
+        /* ============================================================
+                   TITLE BAR
+                   ============================================================ */
+        #titlebar {
+            background: var(--bg-secondary);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            user-select: none;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        #titlebar .dots span {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+        #titlebar .dots span:nth-child(1) {
+            background: #ff5f57;
+        }
+        #titlebar .dots span:nth-child(2) {
+            background: #ffbd2e;
+        }
+        #titlebar .dots span:nth-child(3) {
+            background: #28c840;
+        }
+
+        #titlebar .brand {
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: 0.5px;
+        }
+        #titlebar .brand span {
+            color: var(--cyan);
+        }
+
+        #titlebar .hint {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+        }
+
+        /* ============================================================
+                   VS CODE LANDING
+                   ============================================================ */
+        #vscode-landing {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            min-height: 600px;
+            background: var(--bg-primary);
+            border-bottom: 2px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        #vscode-main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* ---- Explorer ---- */
+        #explorer {
+            width: 240px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 16px 0;
+            overflow-y: auto;
+            flex-shrink: 0;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+        }
+
+        #explorer .section-label {
+            color: var(--text-muted);
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0 16px 8px 16px;
+        }
+
+        .file-item {
+            padding: 6px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            transition: background 0.15s, color 0.15s;
+            border-left: 2px solid transparent;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .file-item:hover {
+            background: var(--bg-surface);
+            color: var(--text-primary);
+        }
+
+        .file-item.active {
+            background: var(--bg-surface);
+            border-left-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        .file-item .icon {
+            font-size: 0.9rem;
+        }
+        .file-item .folder-icon {
+            color: #f0b34b;
+        }
+        .file-item .file-icon {
+            color: var(--text-muted);
+        }
+        .file-item .label {
+            font-size: 0.8rem;
+        }
+
+        /* ---- Editor ---- */
+        #editor {
+            flex: 1;
+            padding: 24px 32px;
+            overflow-y: auto;
+            background: var(--bg-primary);
+        }
+
+        #editor .file-tab {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 16px;
+        }
+        #editor .file-tab .active-tab {
+            color: var(--text-primary);
+        }
+
+        #editor-content {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            line-height: 1.9;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        #editor-content .comment {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+        #editor-content .keyword {
+            color: #ff7b72;
+        }
+        #editor-content .string {
+            color: #a5d6ff;
+        }
+        #editor-content .function {
+            color: #d2a8ff;
+        }
+        #editor-content .variable {
+            color: #ffa657;
+        }
+        #editor-content .number {
+            color: #79c0ff;
+        }
+        #editor-content .cyan-text {
+            color: var(--cyan);
+        }
+        #editor-content .purple-text {
+            color: var(--purple);
+        }
+        #editor-content .pink-text {
+            color: var(--pink);
+        }
+        #editor-content .green-text {
+            color: var(--green);
+        }
+        #editor-content .bold {
+            font-weight: 700;
+        }
+        #editor-content .profile-img {
+            display: block;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--cyan);
+            margin-bottom: 12px;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.15);
+        }
+
+        /* ---- Terminal ---- */
+        #terminal {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 10px 20px;
+            flex-shrink: 0;
+            height: 110px;
+            overflow-y: auto;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        #terminal .term-cyan {
+            color: var(--cyan);
+        }
+        #terminal .term-green {
+            color: var(--green);
+        }
+        #terminal .term-pink {
+            color: var(--pink);
+        }
+        #terminal .term-purple {
+            color: var(--purple);
+        }
+
+        #terminal-input-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 2px;
+        }
+        #terminal-input-line .prompt {
+            color: var(--green);
+        }
+        #terminal-input {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            outline: none;
+            flex: 1;
+        }
+
+        /* ============================================================
+                   PORTFOLIO SECTIONS
+                   ============================================================ */
+        #portfolio-sections {
+            background: var(--bg-primary);
+            padding: 60px 0 0 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ---- Section Titles ---- */
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--cyan);
+            margin: 50px 0 30px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-family: var(--font-sans);
+        }
+
+        .section-title i {
+            font-size: 1.4rem;
+            color: var(--purple);
+        }
+
+        /* ---- Hero ---- */
+        .portfolio-hero {
+            text-align: center;
+            padding: 20px 0 50px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .portfolio-hero .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--cyan);
+            box-shadow: 0 0 50px rgba(0, 212, 255, 0.15);
+            margin-bottom: 20px;
+        }
+
+        .portfolio-hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--cyan), var(--purple), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            font-family: var(--font-sans);
+        }
+
+        .portfolio-hero .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .portfolio-hero .tagline {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            max-width: 650px;
+            margin: 12px auto 24px auto;
+            line-height: 1.8;
+            opacity: 0.85;
+        }
+
+        .portfolio-hero .cta-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 10px 28px;
+            background: var(--cyan);
+            color: #050505;
+            border: none;
+            border-radius: 6px;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 10px 28px;
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s;
+            text-decoration: none;
+        }
+        .btn-secondary:hover {
+            border-color: var(--purple);
+            color: var(--purple);
+        }
+
+        /* ---- Projects Grid ---- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .project-card:hover {
+            border-color: var(--purple);
+            transform: translateY(-4px);
+        }
+
+        .project-card .project-img {
+            width: 100%;
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            background-color: var(--bg-surface);
+        }
+
+        .project-card .project-body {
+            padding: 18px 20px 20px;
+        }
+
+        .project-card .project-body h3 {
+            font-size: 1rem;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            font-family: var(--font-sans);
+        }
+
+        .project-card .project-body .tech {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-family: var(--font-mono);
+        }
+
+        .project-card .project-body .desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .project-card .project-body .links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .project-card .project-body .links a {
+            font-size: 0.7rem;
+            color: var(--cyan);
+            text-decoration: none;
+            transition: color 0.2s;
+            font-family: var(--font-mono);
+        }
+        .project-card .project-body .links a:hover {
+            color: var(--purple);
+        }
+        .project-card .project-body .links .no-link {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+
+        /* ---- Design Grid ---- */
+        .design-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        .design-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            transition: border-color 0.3s;
+            cursor: default;
+        }
+        .design-item:hover {
+            border-color: var(--pink);
+        }
+        .design-item .icon-wrap {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 6px;
+            color: var(--pink);
+        }
+        .design-item .design-img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            background: var(--bg-surface);
+        }
+        .design-item .name {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* ---- Key Factors ---- */
+        .factors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .factor-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px 18px;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+        .factor-card:hover {
+            border-color: var(--cyan);
+        }
+        .factor-card .icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            color: var(--purple);
+        }
+        .factor-card h4 {
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            font-family: var(--font-sans);
+        }
+        .factor-card p {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            line-height: 1.5;
+        }
+
+        /* ---- Skills ---- */
+        .skills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            transition: border-color 0.2s, color 0.2s;
+            font-family: var(--font-mono);
+        }
+        .skill-tag:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+        .skill-tag.learning {
+            border-color: #2a1a3e;
+            color: var(--text-muted);
+        }
+        .skill-tag.learning:hover {
+            border-color: var(--purple);
+            color: var(--purple);
+        }
+
+        /* ---- Contact ---- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 14px 18px;
+            text-align: center;
+        }
+        .contact-item .label {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .contact-item .value {
+            font-size: 0.8rem;
+            color: var(--text-primary);
+            margin-top: 4px;
+            word-break: break-all;
+        }
+        .contact-item .value a {
+            color: var(--cyan);
+            text-decoration: none;
+        }
+        .contact-item .value a:hover {
+            color: var(--purple);
+        }
+
+        /* ---- Social Icons ---- */
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .social-icons a:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+        }
+
+        /* ---- Footer ---- */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 30px 0 20px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        footer p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        footer .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        footer .footer-social a {
+            color: var(--text-muted);
+            font-size: 1rem;
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+        footer .footer-social a:hover {
+            color: var(--cyan);
+        }
+
+        /* ============================================================
+                   RESPONSIVE
+                   ============================================================ */
+        @media (max-width: 992px) {
+            #explorer {
+                width: 180px;
+            }
+            #editor {
+                padding: 18px 20px;
+            }
+            #editor-content {
+                font-size: 0.75rem;
+            }
+            .portfolio-hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #explorer {
+                width: 56px;
+                padding: 12px 0;
+            }
+            #explorer .section-label {
+                display: none;
+            }
+            #explorer .file-item {
+                padding: 10px 12px;
+                justify-content: center;
+            }
+            #explorer .file-item .label {
+                display: none;
+            }
+            #editor {
+                padding: 14px 16px;
+            }
+            #editor-content {
+                font-size: 0.65rem;
+                line-height: 1.7;
+            }
+            #terminal {
+                height: 90px;
+                font-size: 0.6rem;
+                padding: 8px 14px;
+            }
+
+            .portfolio-hero h1 {
+                font-size: 1.8rem;
+            }
+            .portfolio-hero .avatar {
+                width: 90px;
+                height: 90px;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .design-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+            .factors-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 1.3rem;
+            }
+
+            #titlebar .hint {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #explorer {
+                width: 44px;
+            }
+            #explorer .file-item {
+                padding: 8px 6px;
+            }
+            #editor {
+                padding: 10px 12px;
+            }
+            #editor-content {
+                font-size: 0.55rem;
+                line-height: 1.6;
+            }
+            .portfolio-hero h1 {
+                font-size: 1.4rem;
+            }
+            .factors-grid {
+                grid-template-columns: 1fr;
+            }
+            .design-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+            .btn-primary,
+            .btn-secondary {
+                padding: 8px 18px;
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    BOOT SCREEN
+    ============================================================ -->
+    <div id="boot-screen">
+        <div id="boot-log">
+            <div class="line cyan">> Starting King Virtuous Dev workspace...</div>
+            <div class="line">> Loading developer profile...</div>
+            <div class="line">> Loading web projects...</div>
+            <div class="line">> Loading design archive...</div>
+            <div class="line">> Loading key factors...</div>
+            <div class="line success">✓ All systems ready.</div>
+            <div class="line purple" style="margin-top:12px; font-weight:600;">
+                Welcome to King Virtuous <span id="boot-cursor"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    WORKSPACE
+    ============================================================ -->
+    <div id="workspace">
+
+        <!-- ===== TITLE BAR ===== -->
+        <div id="titlebar">
+            <div class="dots">
+                <span></span><span></span><span></span>
+            </div>
+            <div class="brand">KING <span>VIRTUOUS</span> DEV</div>
+            <div class="hint">Web Developer &amp; Graphics Designer</div>
+        </div>
+
+        <!-- ===== VS CODE LANDING ===== -->
+        <div id="vscode-landing">
+
+            <div id="vscode-main">
+
+                <!-- EXPLORER -->
+                <div id="explorer">
+                    <div class="section-label">Explorer</div>
+
+                    <div class="file-item active" data-file="profile">
+                        <span class="icon file-icon">📄</span>
+                        <span class="label">profile.js</span>
+                    </div>
+
+                    <div class="file-item" data-file="web">
+                        <span class="icon folder-icon">📁</span>
+                        <span class="label">web-projects</span>
+                    </div>
+
+                    <div class="file-item" data-file="design">
+                        <span class="icon folder-icon">📁</span>
+                        <span class="label">design-work</span>
+                    </div>
+
+                    <div class="file-item" data-file="skills">
+                        <span class="icon file-icon">📄</span>
+                        <span class="label">skills.json</span>
+                    </div>
+
+                    <div class="file-item" data-file="factors">
+                        <span class="icon file-icon">📄</span>
+                        <span class="label">key-factors.js</span>
+                    </div>
+
+                    <div class="file-item" data-file="contact">
+                        <span class="icon file-icon">📄</span>
+                        <span class="label">contact.sh</span>
+                    </div>
+                </div>
+
+                <!-- EDITOR -->
+                <div id="editor">
+                    <div class="file-tab">
+                        <span class="active-tab">📄 profile.js</span>
+                    </div>
+                    <div id="editor-content">
+                        <span class="comment">// My Profile</span>
+
+                        <img src="mee.jpg" alt="King Virtuous" class="profile-img" id="profile-img-editor" />
+
+                        <span class="keyword">const</span> <span class="variable">developer</span> = <span class="keyword">new</span> <span class="function">Developer</span>({
+                        <span class="variable">name</span>: <span class="string">"King Virtuous"</span>,
+                        <span class="variable">role</span>: <span class="string">"Web Developer"</span>,
+                        <span class="variable">design</span>: <span class="string">"Graphics Designer"</span>,
+                        <span class="variable">location</span>: <span class="string">"FUTA, Akure, Ondo State"</span>,
+                        <span class="variable">experience</span>: <span class="number">5</span> <span class="string">"years"</span>
+                        });
+
+                        <span class="variable">developer</span>.<span class="function">addSkill</span>(<span class="string">"React"</span>);
+                        <span class="variable">developer</span>.<span class="function">addSkill</span>(<span class="string">"JavaScript"</span>);
+                        <span class="variable">developer</span>.<span class="function">addSkill</span>(<span class="string">"UI/UX Design"</span>);
+                        <span class="variable">developer</span>.<span class="function">addSkill</span>(<span class="string">"Brand Identity"</span>);
+
+                        <span class="variable">developer</span>.<span class="function">currentlyLearning</span>([
+                        <span class="string">"Node.js"</span>,
+                        <span class="string">"Express"</span>,
+                        <span class="string">"Database Architecture"</span>
+                        ]);
+
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- TERMINAL -->
+            <div id="terminal">
+                <div><span class="term-green">➜</span> <span class="term-cyan">~</span> <span class="term-purple">King Virtuous Dev</span></div>
+                <div><span class="term-green">➜</span> <span class="term-cyan">~</span> Welcome. Click a file to explore. Scroll down to see all work.</div>
+                <div id="terminal-input-line">
+                    <span class="prompt">➜</span>
+                    <span class="term-cyan">~</span>
+                    <span style="color:var(--text-muted);">$</span>
+                    <input type="text" id="terminal-input" placeholder="Type a command..." autofocus />
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ============================================================
+        PORTFOLIO SECTIONS
+        ============================================================ -->
+        <div id="portfolio-sections">
+
+            <div class="container">
+
+                <!-- ===== HERO ===== -->
+                <section class="portfolio-hero">
+                    <img src="mee.jpg" alt="King Virtuous" class="avatar" id="profile-img-hero" />
+                    <h1>King Virtuous</h1>
+                    <div class="subtitle">Web Developer &amp; Graphics Designer</div>
+                    <p class="tagline">
+                        I build modern web applications with a focus on user experience and clean code.
+                        Alongside development, I craft visual identities, logos, and marketing materials
+                        that help brands stand out and tell their stories effectively.
+                        Currently expanding my skills into full-stack development with Node.js and databases.
+                    </p>
+                    <div class="cta-group">
+                        <a href="#web-projects" class="btn-primary"><i class="fas fa-code"></i> View Web Projects</a>
+                        <a href="#design-work" class="btn-secondary"><i class="fas fa-paint-brush"></i> View Design Work</a>
+                    </div>
+                </section>
+
+                <!-- ===== WEB PROJECTS ===== -->
+                <div id="web-projects">
+                    <div class="section-title"><i class="fas fa-code"></i> Web Projects</div>
+
+                    <div class="projects-grid">
+
+                        <!-- SnapHire AI -->
+                        <div class="project-card">
+                            <div class="project-img" style="background-image: url('snaphire.png');"></div>
+                            <div class="project-body">
+                                <h3>SnapHire AI</h3>
+                                <div class="tech">React · Node.js · OpenAI API · MongoDB</div>
+                                <div class="desc">An AI-powered resume builder that helps job seekers create professional resumes in minutes. Features include real-time preview, multiple professional templates, smart content suggestions, and user authentication for saving progress.</div>
+                                <div class="links">
+                                    <a href="https://snap-hire.netlify.app/" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                                    <a href="#"><i class="fab fa-github"></i> GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Movie Watchlist -->
+                        <div class="project-card">
+                            <div class="project-img" style="background-image: url('m.png');"></div>
+                            <div class="project-body">
+                                <h3>Movie Watchlist</h3>
+                                <div class="tech">JavaScript · API Integration · Responsive</div>
+                                <div class="desc">A mobile-first movie tracking application that allows users to search for films, view detailed information, and build personalized watchlists. Integrates with a movie database API for real-time data.</div>
+                                <div class="links">
+                                    <a href="https://movie-watchlist-mobile.netlify.app/" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                                    <a href="#"><i class="fab fa-github"></i> GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nigeria University Guide -->
+                        <div class="project-card">
+                            <div class="project-img" style="background-image: url('a.png');"></div>
+                            <div class="project-body">
+                                <h3>Nigeria University Guide</h3>
+                                <div class="tech">HTML · CSS · JavaScript</div>
+                                <div class="desc">A comprehensive educational resource featuring detailed information about Nigerian universities. Includes search functionality, admission requirements, course listings, and helpful tools for prospective students making important academic decisions.</div>
+                                <div class="links">
+                                    <a href="https://allnigeriauniversityguide.netlify.app/" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                                    <a href="#"><i class="fab fa-github"></i> GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SETML Website -->
+                        <div class="project-card">
+                            <div class="project-img" style="background-image: url('setml.png');"></div>
+                            <div class="project-body">
+                                <h3>SETML Website</h3>
+                                <div class="tech">HTML5 · CSS3 · JavaScript</div>
+                                <div class="desc">A modern, responsive portfolio website with smooth scroll animations, interactive UI elements, and a clean, professional design. Built to showcase web development and design capabilities in an engaging way.</div>
+                                <div class="links">
+                                    <a href="https://setml.netlify.app/" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                                    <a href="#"><i class="fab fa-github"></i> GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Personal Website -->
+                        <div class="project-card">
+                            <div class="project-img" style="background-image: url('p.png');"></div>
+                            <div class="project-body">
+                                <h3>Personal Website</h3>
+                                <div class="tech">HTML5 · CSS3 · JavaScript</div>
+                                <div class="desc">My personal portfolio site that showcases my development projects, design work, and professional journey. Features a clean aesthetic, smooth navigation, and highlights my dual expertise in web development and graphic design.</div>
+                                <div class="links">
+                                    <a href="https://kingvirtuous.netlify.app/" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                                    <a href="#"><i class="fab fa-github"></i> GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Calendar Check -->
+                        <div class="project-card">
+                            <div class="project-img" style="background-image: url('c.png');"></div>
+                            <div class="project-body">
+                                <h3>Calendar Check App</h3>
+                                <div class="tech">JavaScript · Calendar API · UI Design</div>
+                                <div class="desc">An interactive calendar application that helps users manage events, track important dates, and schedule tasks efficiently. Features include event creation, date navigation, and a clean, intuitive interface for productivity.</div>
+                                <div class="links">
+                                    <a href="https://calendarcheck.netlify.app/" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                                    <a href="#"><i class="fab fa-github"></i> GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- VicGraphics Portfolio -->
+                        <div class="project-card">
+                            <div class="project-img" style="background-image: url('v.png');"></div>
+                            <div class="project-body">
+                                <h3>VicGraphics Portfolio</h3>
+                                <div class="tech">Graphic Design · Portfolio · Web Design</div>
+                                <div class="desc">A dedicated portfolio showcasing my graphic design work, including logo designs, brand identity projects, and marketing materials. Features a gallery layout with filtering options for easy browsing.</div>
+                                <div class="links">
+                                    <a href="https://vicgraphics.netlify.app/" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                                    <a href="#"><i class="fab fa-github"></i> GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ===== DESIGN WORK ===== -->
+                <div id="design-work">
+                    <div class="section-title"><i class="fas fa-paint-brush"></i> Design Work</div>
+
+                    <div class="design-grid">
+                        <div class="design-item">
+                            <div class="icon-wrap"><i class="fas fa-palette"></i></div>
+                            <img src="3.jpg" alt="Beauty Salon Graphics" class="design-img" />
+                            <span class="name">Beauty Salon Graphics</span>
+                        </div>
+                        <div class="design-item">
+                            <div class="icon-wrap"><i class="fas fa-spray-can"></i></div>
+                            <img src="111.png" alt="Perfume Branding" class="design-img" />
+                            <span class="name">Perfume Branding</span>
+                        </div>
+                        <div class="design-item">
+                            <div class="icon-wrap"><i class="fas fa-shoe-prints"></i></div>
+                            <img src="5.png" alt="Shoe Campaign" class="design-img" />
+                            <span class="name">Shoe Campaign</span>
+                        </div>
+                        <div class="design-item">
+                            <div class="icon-wrap"><i class="fas fa-utensils"></i></div>
+                            <img src="6.png" alt="Shawarma Campaign" class="design-img" />
+                            <span class="name">Shawarma Campaign</span>
+                        </div>
+                        <div class="design-item">
+                            <div class="icon-wrap"><i class="fas fa-gem"></i></div>
+                            <img src="7.png" alt="Accessories Graphics" class="design-img" />
+                            <span class="name">Accessories Graphics</span>
+                        </div>
+                        <div class="design-item">
+                            <div class="icon-wrap"><i class="fas fa-seedling"></i></div>
+                            <img src="8.png" alt="Farm Produce" class="design-img" />
+                            <span class="name">Farm Produce</span>
+                        </div>
+                        <div class="design-item">
+                            <div class="icon-wrap"><i class="fas fa-mobile-alt"></i></div>
+                            <img src="9.png" alt="POS Advertisement" class="design-img" />
+                            <span class="name">POS Advertisement</span>
+                        </div>
+                        <!-- <div class="design-item">
+                            <div class="icon-wrap"><i class="fas fa-laptop"></i></div>
+                            <img src="" alt="Tech Startup Logo" class="design-img" />
+                            <span class="name">Tech Startup Logo</span>
+                        </div> -->
+                        <div class="design-item">
+                            <div class="icon-wrap"><i class="fas fa-coins"></i></div>
+                            <img src="555.png" alt="Crypto Startup Logo" class="design-img" />
+                            <span class="name">Crypto Startup Logo</span>
+                        </div>
+                        <div class="design-item">
+                            <div class="icon-wrap"><i class="fas fa-sun"></i></div>
+                            <img src="333.png" alt="Solar Startup Logo" class="design-img" />
+                            <span class="name">Solar Startup Logo</span>
+                        </div>
+                        <div class="design-item">
+                            <div class="icon-wrap"><i class="fas fa-building"></i></div>
+                            <img src="222.png" alt="Construction Logo" class="design-img" />
+                            <span class="name">Construction Logo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== KEY FACTORS ===== -->
+                <div id="key-factors">
+                    <div class="section-title"><i class="fas fa-star"></i> Key Factors</div>
+
+                    <div class="factors-grid">
+                        <div class="factor-card">
+                            <div class="icon"><i class="fas fa-code"></i></div>
+                            <h4>Web Development</h4>
+                            <p>Building responsive, performant, and user-friendly web applications using modern frameworks and best practices.</p>
+                        </div>
+                        <div class="factor-card">
+                            <div class="icon"><i class="fas fa-paint-brush"></i></div>
+                            <h4>Creative Design</h4>
+                            <p>Crafting visual identities, logos, and marketing materials that communicate brand stories effectively.</p>
+                        </div>
+<!--                         <div class="factor-card">
+    <div class="icon"><i class="fas fa-puzzle-piece"></i></div>
+    <h4>Problem Solving</h4>
+    <p>Breaking down complex challenges into actionable solutions with a logical and creative approach.</p>
+</div> -->
+                        <div class="factor-card">
+                            <div class="icon"><i class="fas fa-chart-line"></i></div>
+                            <h4>Full Stack Growth</h4>
+                            <p>Actively expanding my skill set into backend development, APIs, and database architecture to become a well-rounded developer.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== SKILLS ===== -->
+                <div id="skills-section">
+                    <div class="section-title"><i class="fas fa-cogs"></i> Skills</div>
+
+                    <div class="skills-wrap">
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Next.js</span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                        <span class="skill-tag">Figma</span>
+                        <span class="skill-tag">Adobe Photoshop</span>
+                        <span class="skill-tag">Canva</span>
+                        <span class="skill-tag">Brand Identity</span>
+                        <span class="skill-tag learning">Node.js (learning)</span>
+                        <span class="skill-tag learning">Express (learning)</span>
+                        <span class="skill-tag learning">MongoDB (learning)</span>
+                    </div>
+                </div>
+
+                <!-- ===== CONTACT ===== -->
+                <div id="contact">
+                    <div class="section-title"><i class="fas fa-envelope"></i> Get In Touch</div>
+
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <div class="label"><i class="fas fa-envelope"></i> Email</div>
+                            <div class="value"><a href="mailto:kingvirtuous08@gmail.com">kingvirtuous08@gmail.com</a></div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="label"><i class="fas fa-phone"></i> Phone</div>
+                            <div class="value"><a href="tel:+2349137807315">+234 (0) 913 780 7315</a></div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="label"><i class="fas fa-map-marker-alt"></i> Location</div>
+                            <div class="value">FUTA, Akure, Ondo State</div>
+                        </div>
+                    </div>
+
+                    <!-- Social Icons -->
+                    <div class="social-icons">
+                        <a href="https://github.com/kingvirtuous" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://www.instagram.com/kingvirtuousadesayo" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/profile.php?id=100078670410545" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/2349137807315" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://x.com/laughcough" target="_blank" title="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://www.linkedin.com/in/a-oluwaseyi-olugbile-6115733a5" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+
+<!--                     <div style="text-align:center; margin-top:30px;">
+    <a href="#" class="btn-primary"><i class="fas fa-file-pdf"></i> Download Resume</a>
+</div> -->
+                </div>
+
+            </div><!-- /container -->
+
+            <!-- ===== FOOTER ===== -->
+            <footer>
+                <div class="container">
+                    <div class="footer-social">
+                        <a href="https://github.com/kingvirtuous" target="_blank"><i class="fab fa-github"></i></a>
+                        <a href="https://www.instagram.com/kingvirtuousadesayo" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/profile.php?id=100078670410545" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/2349137807315" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://x.com/laughcough" target="_blank"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://www.linkedin.com/in/a-oluwaseyi-olugbile-6115733a5" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                    <p>&copy; 2026 King Virtuous. Web Developer &amp; Graphics Designer.</p>
+                </div>
+            </footer>
+
+        </div><!-- /portfolio-sections -->
+
+    </div><!-- /workspace -->
+
+    <!-- ============================================================
+    JAVASCRIPT
+    ============================================================ -->
+    <script>
+        // ============================================================
+        // DATA FOR FILE EXPLORER
+        // ============================================================
+        const fileData = {
+            profile: `
+            <span class="comment">//  My Profile</span>
+
+            <img src="mee.jpg" alt="King Virtuous" class="profile-img" id="profile-img-editor-js" />
+
+            <span class="keyword">const</span> <span class="variable">developer</span> = <span class="keyword">new</span> <span class="function">Developer</span>({
+              <span class="variable">name</span>: <span class="string">"King Virtuous"</span>,
+              <span class="variable">role</span>: <span class="string">"Web Developer"</span>,
+              <span class="variable">design</span>: <span class="string">"Graphics Designer"</span>,
+              <span class="variable">location</span>: <span class="string">"FUTA, Akure, Ondo State"</span>,
+              <span class="variable">experience</span>: <span class="number">5</span> <span class="string">"years"</span>
+            });
+
+            <span class="variable">developer</span>.<span class="function">addSkill</span>(<span class="string">"React"</span>);
+            <span class="variable">developer</span>.<span class="function">addSkill</span>(<span class="string">"JavaScript"</span>);
+            <span class="variable">developer</span>.<span class="function">addSkill</span>(<span class="string">"UI/UX Design"</span>);
+            <span class="variable">developer</span>.<span class="function">addSkill</span>(<span class="string">"Brand Identity"</span>);
+
+            <span class="variable">developer</span>.<span class="function">currentlyLearning</span>([
+              <span class="string">"Node.js"</span>,
+              <span class="string">"Express"</span>,
+              <span class="string">"Database Architecture"</span>
+            ]);
+
+
+          `,
+
+            web: `
+            <span class="comment">// web-projects</span>
+
+            <span class="cyan-text bold">📁 SnapHire AI</span>
+
+              <span class="keyword">tech</span>: <span class="string">React, Node.js, OpenAI API, MongoDB</span>
+              <span class="keyword">link</span>: <span class="string">https://snap-hire.netlify.app/</span>
+
+            <span class="cyan-text bold">📁 Movie Watchlist</span>
+
+              <span class="keyword">tech</span>: <span class="string">JavaScript, API Integration</span>
+              <span class="keyword">link</span>: <span class="string">https://movie-watchlist-mobile.netlify.app/</span>
+
+            <span class="cyan-text bold">📁 Nigeria University Guide</span>
+
+              <span class="keyword">tech</span>: <span class="string">HTML, CSS, JavaScript</span>
+              <span class="keyword">link</span>: <span class="string">https://allnigeriauniversityguide.netlify.app/</span>
+
+            <span class="cyan-text bold">📁 SETML Website</span>
+
+              <span class="keyword">tech</span>: <span class="string">HTML5, CSS3, JavaScript</span>
+              <span class="keyword">link</span>: <span class="string">https://setml.netlify.app/</span>
+
+            <span class="cyan-text bold">📁 Personal Website</span>
+
+              <span class="keyword">tech</span>: <span class="string">HTML5, CSS3, JavaScript</span>
+              <span class="keyword">link</span>: <span class="string">https://kingvirtuous.netlify.app/</span>
+
+            <span class="cyan-text bold">📁 Calendar Check App</span>
+
+              <span class="keyword">tech</span>: <span class="string">JavaScript, Calendar API</span>
+              <span class="keyword">link</span>: <span class="string">https://calendarcheck.netlify.app/</span>
+
+            <span class="cyan-text bold">📁 VicGraphics Portfolio</span>
+            
+              <span class="keyword">tech</span>: <span class="string">Graphic Design, Portfolio</span>
+              <span class="keyword">link</span>: <span class="string">https://vicgraphics.netlify.app/</span>
+          `,
+
+            design: `
+            <span class="comment">// My Design</span>
+
+            <span class="pink-text bold">1. Logo Design</span>
+
+
+            <span class="pink-text bold">2. Brand Identity</span>
+
+
+            <span class="pink-text bold">3. Marketing Graphics</span>
+
+
+            <span class="pink-text bold">4. UI Concepts</span>
+
+          `,
+
+            skills: `
+            <span class="comment">// My Skills</span>
+
+            {
+              <span class="variable">"web_development"</span>: {
+                <span class="string">"advanced"</span>: [
+                  <span class="string">"HTML"</span>,
+                  <span class="string">"CSS"</span>,
+                  <span class="string">"JavaScript"</span>,
+                  <span class="string">"React"</span>
+                ],
+                <span class="string">"familiar"</span>: [
+                  <span class="string">"Next.js"</span>,
+                  <span class="string">"Tailwind CSS"</span>
+                ]
+              },
+              <span class="variable">"design"</span>: {
+                <span class="string">"tools"</span>: [
+                  <span class="string">"Figma"</span>,
+                  <span class="string">"Adobe Photoshop"</span>,
+                  <span class="string">"Canva"</span>
+                ],
+                <span class="string">"expertise"</span>: [
+                  <span class="string">"Logo Design"</span>,
+                  <span class="string">"Brand Identity"</span>,
+                  <span class="string">"Marketing Graphics"</span>
+                ]
+              },
+              <span class="variable">"currently_learning"</span>: [
+                <span class="string">"Node.js"</span>,
+                <span class="string">"Express"</span>,
+                <span class="string">"MongoDB"</span>,
+                <span class="string">"Authentication"</span>
+              ]
+            }
+          `,
+
+            factors: `
+            <span class="comment">// What sets King Virtuous apart</span>
+
+            <span class="keyword">const</span> <span class="variable">keyFactors</span> = [
+              {
+                <span class="variable">factor</span>: <span class="string">"Web Development"</span>,
+                <span class="variable">description</span>: <span class="string">"Building responsive, performant, and user-friendly web applications using modern frameworks and best practices."</span>
+              },
+              {
+                <span class="variable">factor</span>: <span class="string">"Creative Design"</span>,
+                <span class="variable">description</span>: <span class="string">"Crafting visual identities, logos, and marketing materials that communicate brand stories effectively."</span>
+              },
+              {
+                <span class="variable">factor</span>: <span class="string">"Problem Solving"</span>,
+                <span class="variable">description</span>: <span class="string">"Breaking down complex challenges into actionable solutions with a logical and creative approach."</span>
+              },
+              {
+                <span class="variable">factor</span>: <span class="string">"Full Stack Growth"</span>,
+                <span class="variable">description</span>: <span class="string">"Actively expanding skill set into backend development, APIs, and database architecture."</span>
+              }
+            ];
+          `,
+
+            contact: `
+            <span class="comment">// Get in touch with me</span>
+
+            <span class="cyan-text">📧 Email</span>
+            <span class="string">kingvirtuous08@gmail.com</span>
+
+            <span class="cyan-text">📱 Phone</span>
+            <span class="string">+234 (0) 913 780 7315</span>
+
+            <span class="cyan-text">📍 Location</span>
+            <span class="string">FUTA, Akure, Ondo State</span>
+
+            <span class="cyan-text"> GitHub</span>
+            <span class="string">github.com/kingvirtuous</span>
+
+            <span class="cyan-text"> Twitter/X</span>
+            <span class="string">x.com/laughcough</span>
+
+            <span class="cyan-text"> LinkedIn</span>
+            <span class="string">linkedin.com/in/a-oluwaseyi-olugbile</span>
+
+            <span class="cyan-text"> Instagram</span>
+            <span class="string">instagram.com/kingvirtuousadesayo</span>
+
+            <span class="cyan-text"> Facebook</span>
+            <span class="string">facebook.com/profile.php?id=100078670410545</span>
+
+            <span class="cyan-text"> WhatsApp</span>
+            <span class="string">wa.me/2349137807315</span>
+
+            <span class="comment"># Open to jobs and freelance projects.</span>
+            <span class="comment"># Let's build something amazing together.</span>
+          `
+        };
+
+        // ============================================================
+        // DOM REFS
+        // ============================================================
+        const bootScreen = document.getElementById('boot-screen');
+        const workspace = document.getElementById('workspace');
+        const editorContent = document.getElementById('editor-content');
+        const fileItems = document.querySelectorAll('.file-item');
+        const fileTabLabel = document.querySelector('.file-tab .active-tab');
+        const terminalInput = document.getElementById('terminal-input');
+        const terminal = document.getElementById('terminal');
+
+        // ============================================================
+        // BOOT SEQUENCE
+        // ============================================================
+        const bootLines = document.querySelectorAll('#boot-log .line');
+        bootLines.forEach((line, i) => {
+            setTimeout(() => {
+                line.style.opacity = '1';
+                line.style.transform = 'translateY(0)';
+            }, 200 + i * 260);
+        });
+
+        setTimeout(() => {
+            bootScreen.classList.add('hidden');
+            workspace.classList.add('visible');
+            setTimeout(() => terminalInput.focus(), 400);
+        }, 200 + bootLines.length * 260 + 700);
+
+        // ============================================================
+        // FILE SWITCHING
+        // ============================================================
+        function switchFile(fileKey, fileName) {
+            fileItems.forEach(el => el.classList.remove('active'));
+            const activeEl = document.querySelector(`.file-item[data-file="${fileKey}"]`);
+            if (activeEl) activeEl.classList.add('active');
+
+            fileTabLabel.textContent = `📄 ${fileName}`;
+            editorContent.innerHTML = fileData[fileKey] || `<span class="comment">// File not found</span>`;
+
+            // Ensure profile image shows
+            if (fileKey === 'profile') {
+                const img = document.getElementById('profile-img-editor-js');
+                if (img) img.src = 'mee.jpg';
+            }
+
+            // Terminal feedback
+            const line = document.createElement('div');
+            line.innerHTML =
+                `<span class="term-green">➜</span> <span class="term-cyan">~</span> Opened <span class="term-pink">${fileName}</span>`;
+            terminal.insertBefore(line, terminal.lastElementChild);
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        fileItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const key = item.dataset.file;
+                const label = item.querySelector('.label')?.textContent || key;
+                switchFile(key, label);
+            });
+        });
+
+        // ============================================================
+        // TERMINAL COMMANDS
+        // ============================================================
+        terminalInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const cmd = terminalInput.value.trim();
+                terminalInput.value = '';
+
+                const line = document.createElement('div');
+                line.innerHTML =
+                    `<span class="term-green">➜</span> <span class="term-cyan">~</span> <span style="color:var(--text-muted);">$</span> ${cmd}`;
+                terminal.insertBefore(line, terminal.lastElementChild);
+
+                let response = '';
+
+                const fileMap = {
+                    'profile': ['profile', 'about', 'me'],
+                    'web': ['web', 'projects', 'dev'],
+                    'design': ['design', 'creative', 'art'],
+                    'skills': ['skills', 'tech'],
+                    'factors': ['factors', 'key', 'keys'],
+                    'contact': ['contact', 'email', 'social']
+                };
+
+                const found = Object.entries(fileMap).find(([key, aliases]) =>
+                    aliases.includes(cmd) || cmd === key
+                );
+
+                if (found) {
+                    const [key, aliases] = found;
+                    const label = document.querySelector(`.file-item[data-file="${key}"] .label`)?.textContent || key;
+                    switchFile(key, label);
+                    response = `Opened ${label}.`;
+                } else if (cmd === 'help' || cmd === '?') {
+                    response =
+                        'Commands: profile, web, design, skills, factors, contact, clear, scroll (scrolls down)';
+                } else if (cmd === 'clear') {
+                    while (terminal.children.length > 1) {
+                        terminal.removeChild(terminal.firstChild);
+                    }
+                    response = 'Terminal cleared.';
+                } else if (cmd === 'scroll') {
+                    document.getElementById('portfolio-sections').scrollIntoView({ behavior: 'smooth' });
+                    response = 'Scrolling to portfolio...';
+                } else if (cmd === '') {
+                    response = '';
+                } else {
+                    response = `Unknown command: "${cmd}". Type "help" for options.`;
+                }
+
+                if (response) {
+                    const respLine = document.createElement('div');
+                    respLine.innerHTML = `<span style="color:var(--text-muted);">  ${response}</span>`;
+                    terminal.insertBefore(respLine, terminal.lastElementChild);
+                }
+
+                terminal.scrollTop = terminal.scrollHeight;
+            }
+        });
+
+        // ============================================================
+        // KEYBOARD SHORTCUTS
+        // ============================================================
+        document.addEventListener('keydown', (e) => {
+            const files = ['profile', 'web', 'design', 'skills', 'factors', 'contact'];
+            if (e.ctrlKey && e.key >= '1' && e.key <= '6') {
+                e.preventDefault();
+                const idx = parseInt(e.key) - 1;
+                if (files[idx]) {
+                    const label = document.querySelector(`.file-item[data-file="${files[idx]}"] .label`)?.textContent ||
+                        files[idx];
+                    switchFile(files[idx], label);
+                }
+            }
+            if (e.ctrlKey && e.key === 'ArrowDown') {
+                e.preventDefault();
+                document.getElementById('portfolio-sections').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        // ============================================================
+        // CLICK TO FOCUS TERMINAL
+        // ============================================================
+        document.addEventListener('click', () => {
+            if (document.getElementById('vscode-landing')) {
+                terminalInput.focus();
+            }
+        });
+
+
+       
+        setTimeout(() => {
+            const img = document.querySelector('#editor-content img');
+            if (img) img.src = 'mee.jpg';
+        }, 100);
+    </script>
+
+</body>
+</html>

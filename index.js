@@ -1,7 +1,5 @@
 
-        // ============================================================
-        // DATA FOR FILE EXPLORER
-        // ============================================================
+      
         const fileData = {
             profile: `
             <span class="comment">//  My Profile</span>
@@ -180,9 +178,7 @@
           `
         };
 
-        // ============================================================
-        // DOM REFS
-        // ============================================================
+        
         const bootScreen = document.getElementById('boot-screen');
         const workspace = document.getElementById('workspace');
         const editorContent = document.getElementById('editor-content');
@@ -208,9 +204,7 @@
             setTimeout(() => terminalInput.focus(), 400);
         }, 200 + bootLines.length * 260 + 700);
 
-        // ============================================================
-        // FILE SWITCHING
-        // ============================================================
+        
         function switchFile(fileKey, fileName) {
             fileItems.forEach(el => el.classList.remove('active'));
             const activeEl = document.querySelector(`.file-item[data-file="${fileKey}"]`);
@@ -241,9 +235,9 @@
             });
         });
 
-        // ============================================================
+        
         // TERMINAL COMMANDS
-        // ============================================================
+        
         terminalInput.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
                 const cmd = terminalInput.value.trim();
@@ -301,9 +295,9 @@
             }
         });
 
-        // ============================================================
+        
         // KEYBOARD SHORTCUTS
-        // ============================================================
+        
         document.addEventListener('keydown', (e) => {
             const files = ['profile', 'web', 'design', 'skills', 'factors', 'contact'];
             if (e.ctrlKey && e.key >= '1' && e.key <= '6') {
@@ -321,9 +315,9 @@
             }
         });
 
-        // ============================================================
+        
         // CLICK TO FOCUS TERMINAL
-        // ============================================================
+        
         document.addEventListener('click', () => {
             if (document.getElementById('vscode-landing')) {
                 terminalInput.focus();
@@ -336,4 +330,3 @@
             const img = document.querySelector('#editor-content img');
             if (img) img.src = 'mee.jpg';
         }, 100);
-    

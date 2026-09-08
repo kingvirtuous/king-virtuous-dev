@@ -51,9 +51,7 @@
             background: var(--purple);
         }
 
-        /* ============================================================
-                   BOOT SEQUENCE
-                   ============================================================ */
+        
         #boot-screen {
             position: fixed;
             top: 0;
@@ -131,9 +129,7 @@
             }
         }
 
-        /* ============================================================
-                   WORKSPACE WRAPPER
-                   ============================================================ */
+        
         #workspace {
             display: none;
             flex-direction: column;
@@ -145,9 +141,7 @@
             display: flex;
         }
 
-        /* ============================================================
-                   TITLE BAR
-                   ============================================================ */
+        
         #titlebar {
             background: var(--bg-secondary);
             padding: 10px 20px;
@@ -196,9 +190,7 @@
             color: var(--text-muted);
         }
 
-        /* ============================================================
-                   VS CODE LANDING
-                   ============================================================ */
+        
         #vscode-landing {
             display: flex;
             flex-direction: column;
@@ -215,7 +207,7 @@
             overflow: hidden;
         }
 
-        /* ---- Explorer ---- */
+        
         #explorer {
             width: 240px;
             background: var(--bg-secondary);
@@ -271,7 +263,7 @@
             font-size: 0.8rem;
         }
 
-        /* ---- Editor ---- */
+        
         #editor {
             flex: 1;
             padding: 24px 32px;
@@ -392,9 +384,7 @@
             flex: 1;
         }
 
-        /* ============================================================
-                   PORTFOLIO SECTIONS
-                   ============================================================ */
+        
         #portfolio-sections {
             background: var(--bg-primary);
             padding: 60px 0 0 0;
@@ -407,7 +397,6 @@
             padding: 0 20px;
         }
 
-        /* ---- Section Titles ---- */
         .section-title {
             font-size: 1.6rem;
             font-weight: 600;
@@ -426,7 +415,7 @@
             color: var(--purple);
         }
 
-        /* ---- Hero ---- */
+
         .portfolio-hero {
             text-align: center;
             padding: 20px 0 50px 0;
@@ -513,7 +502,7 @@
             color: var(--purple);
         }
 
-        /* ---- Projects Grid ---- */
+        
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -587,7 +576,7 @@
             font-family: var(--font-mono);
         }
 
-        /* ---- Design Grid ---- */
+      
         .design-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -625,7 +614,7 @@
             color: var(--text-secondary);
         }
 
-        /* ---- Key Factors ---- */
+        
         .factors-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -660,7 +649,7 @@
             line-height: 1.5;
         }
 
-        /* ---- Skills ---- */
+      
         .skills-wrap {
             display: flex;
             flex-wrap: wrap;
@@ -690,7 +679,7 @@
             color: var(--purple);
         }
 
-        /* ---- Contact ---- */
+        
         .contact-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -724,8 +713,6 @@
         .contact-item .value a:hover {
             color: var(--purple);
         }
-
-        /* ---- Social Icons ---- */
         .social-icons {
             display: flex;
             justify-content: center;
@@ -754,7 +741,7 @@
             box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
         }
 
-        /* ---- Footer ---- */
+        
         footer {
             background: var(--bg-secondary);
             border-top: 1px solid var(--border-color);
@@ -783,9 +770,6 @@
             color: var(--cyan);
         }
 
-        /* ============================================================
-                   RESPONSIVE
-                   ============================================================ */
         @media (max-width: 992px) {
             #explorer {
                 width: 180px;

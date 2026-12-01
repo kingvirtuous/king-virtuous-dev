@@ -1,0 +1,59 @@
+/**
+ * King Virtuous Design System Tokens (Phase 1 Placeholder Proposal)
+ *
+ * Confirmed brand direction:
+ * - Vibrant, modern, premium personal brand
+ * - Pink and orange primary accents with complementary neutrals
+ * - Public website: light and dark themes
+ * - Admin dashboard: light theme only
+ *
+ * Final palette, typography, and component specifications will be refined
+ * and confirmed with the project owner in Phase 3.
+ */
+
+:root {
+  /* Brand Palette (Placeholder) */
+  --kv-pink-500: #ec4899;
+  --kv-pink-600: #db2777;
+  --kv-orange-500: #f97316;
+  --kv-orange-600: #ea580c;
+  --kv-gradient-brand: linear-gradient(135deg, var(--kv-pink-500), var(--kv-orange-500));
+
+  /* Light Theme Semantic Tokens (Default & Admin) */
+  --kv-bg: #ffffff;
+  --kv-bg-subtle: #f8fafc;
+  --kv-surface: #ffffff;
+  --kv-surface-muted: #f1f5f9;
+  --kv-border: #e2e8f0;
+  --kv-text: #0f172a;
+  --kv-text-muted: #475569;
+  --kv-accent-primary: var(--kv-pink-600);
+  --kv-accent-secondary: var(--kv-orange-600);
+  --kv-focus-ring: #ec4899;
+
+  /* Status Tokens */
+  --kv-success: #16a34a;
+  --kv-warning: #d97706;
+  --kv-danger: #dc2626;
+  --kv-info: #2563eb;
+
+  /* Radius & Elevation */
+  --kv-radius-sm: 0.375rem;
+  --kv-radius-md: 0.75rem;
+  --kv-radius-lg: 1.25rem;
+  --kv-radius-pill: 9999px;
+}
+
+/* Public Website Dark Theme (never applied to /admin) */
+[data-theme="dark"] {
+  --kv-bg: #09090b;
+  --kv-bg-subtle: #111116;
+  --kv-surface: #14141b;
+  --kv-surface-muted: #1e1e28;
+  --kv-border: #272736;
+  --kv-text: #f8fafc;
+  --kv-text-muted: #94a3b8;
+  --kv-accent-primary: var(--kv-pink-500);
+  --kv-accent-secondary: var(--kv-orange-500);
+  --kv-focus-ring: #f472b6;
+}

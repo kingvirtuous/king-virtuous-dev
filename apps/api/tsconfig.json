@@ -1,0 +1,7 @@
+{
+  "extends": "@king-virtuous/config/tsconfig/worker.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": ["src/**/*.ts"]
+}

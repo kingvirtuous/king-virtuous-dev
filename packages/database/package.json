@@ -1,0 +1,29 @@
+{
+  "name": "@king-virtuous/database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema/index.ts"
+  },
+  "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "drizzle-orm": "^0.45.4"
+  },
+  "devDependencies": {
+    "@king-virtuous/config": "workspace:*",
+    "@types/node": "^22.0.0",
+    "dotenv": "^16.4.7",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^10.16.0",
+    "typescript": "~5.9.3"
+  }
+}

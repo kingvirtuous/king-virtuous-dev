@@ -22,19 +22,19 @@ Copy from `apps/web/.env.example`:
 
 Generate migrations after schema changes:
 ```bash
-pnpm --filter @king-virtuous/database db:generate
+npm run db:generate -w @king-virtuous/database
 ```
 
 Apply migrations to Neon (requires `DATABASE_URL` in `packages/database/.env`):
 ```bash
-pnpm --filter @king-virtuous/database db:migrate
+npm run db:migrate -w @king-virtuous/database
 ```
 
 ## 3. Running Locally
 
 Start the Hono API Worker (`http://localhost:8787`):
 ```bash
-pnpm dev:api
+npm run dev:api
 ```
 Check health endpoint:
 ```bash
@@ -43,21 +43,21 @@ curl http://localhost:8787/health
 
 Start the Next.js / `vinext` web app (`http://localhost:3000`):
 ```bash
-pnpm dev:web
+npm run dev:web
 ```
 
 ## 4. Deploying to Cloudflare Workers (Free Tier)
 
 1. Authenticate Wrangler once:
    ```bash
-   pnpm --filter @king-virtuous/api exec wrangler login
+   npm exec -w @king-virtuous/api -- wrangler login
    ```
 2. Set API Worker secret (never stored in `wrangler.jsonc`):
    ```bash
-   pnpm --filter @king-virtuous/api exec wrangler secret put DATABASE_URL
+   npm exec -w @king-virtuous/api -- wrangler secret put DATABASE_URL
    ```
 3. Deploy `apps/api` and `apps/web`:
    ```bash
-   pnpm --filter @king-virtuous/api deploy
-   pnpm --filter @king-virtuous/web deploy
+   npm run deploy -w @king-virtuous/api
+   npm run deploy -w @king-virtuous/web
    ```

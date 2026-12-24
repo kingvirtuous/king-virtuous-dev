@@ -20,10 +20,10 @@
   Document status                     Initial project context and
                                       requirements baseline
 
-  Planning status                     Planning completed; implementation
-                                      awaits explicit owner approval
+  Planning status                     Phase 1 approved and in progress
+                                      (local foundation verified)
 
-  Last context update                 2026-11-28
+  Last context update                 2026-12-02
 
   Business timezone                   `Africa/Lagos` (WAT, UTC+1)
 
@@ -2004,14 +2004,14 @@ inspection.
   ------------------------------ ----------------------------------
   Requirements and planning      Completed
   Central system specification   Prepared
-  Implementation approval        Awaiting explicit owner approval
-  Repository inspection          Not recorded in this document
-  Code implementation            Not started / not verified
-  Deployment                     Not started / not verified
+  Implementation approval        Phase 1 approved by owner
+  Repository inspection          Completed (branch `upgrading`)
+  Code implementation            Phase 1 foundation implemented (local verification passed; cloud deploy & Neon DB ping pending credentials)
+  Deployment                     Local `workerd` preview verified; live Cloudflare Workers deploy pending `wrangler login`
 
 ## 20.2 Phase tracker
 
--   [ ] Phase 1 --- Project foundation
+-   [ ] Phase 1 --- Project foundation *(In progress — local monorepo, packages, apps, tests, builds, and `workerd` runtime verified; pending live Neon `DATABASE_URL` migration/ping and Cloudflare Workers deployment)*
 -   [ ] Phase 2 --- Authentication and security
 -   [ ] Phase 3 --- Public website
 -   [ ] Phase 4 --- Admin business management
@@ -2043,22 +2043,22 @@ These are planning completions, not implementation completions.
 
 ## 20.4 Current work
 
-**Current phase:** Pre-implementation / awaiting explicit approval.
+**Current phase:** Phase 1 foundation + Public Landing Page (`apps/web` `/`) requested early by owner.
 
-**Current task:** Create and maintain this project context file.
+**Current task:** Implemented the public landing page (`apps/web/src/app/page.tsx`) with all 9 homepage sections, floating scroll-compacting navbar, light/dark theme toggle, category-filtered portfolio showcase, quick enquiry launcher, floating WhatsApp/back-to-top actions, and custom 404 page; verified via `tsc --noEmit`, `eslint .`, `vitest run` (5/5 tests in `apps/web`), `vite build`, and local `workerd` preview (`/` `200`, `/admin` `200`, `/api/health` `200`, unknown route `404`).
 
-**Implementation task:** None authorised yet.
+**Remaining items before Phase 2:**
+-   Owner configures `packages/database/.env` and `apps/api/.dev.vars` (or Cloudflare Worker secrets) with Neon `DATABASE_URL` and verifies `db:migrate` + live `/health` DB ping.
+-   Owner authenticates Wrangler (`wrangler login`) and deploys `apps/api` and `apps/web` to `kingvirtuous.workers.dev` for live cloud smoke testing.
+-   Supply real owner portrait and project screenshot assets when ready (`apps/web` currently reserves clean placeholder slots without fabricating images).
+-   See `docs/decisions/ADR-0001-deployment-architecture.md` and `docs/operations/local-development.md`.
 
 ## 20.5 Next actions
 
-1.  Owner reviews and saves this document in the repository root.
-2.  Owner grants explicit approval when ready to begin implementation.
-3.  First implementation session inspects existing repositories and
-    current project assets.
-4.  Verify the free-tier and runtime architecture with a small proof of
-    concept.
-5.  Update this tracker with actual findings before proceeding through
-    Phase 1.
+1.  Owner supplies `DATABASE_URL` locally in `.env` / `.dev.vars` (never committed) and runs `npm run db:migrate -w @king-virtuous/database` to apply `0000_illegal_epoch.sql`.
+2.  Owner authenticates Wrangler (`wrangler login`), sets `DATABASE_URL` secret on `king-virtuous-api`, and deploys both Workers (`apps/api` and `apps/web`).
+3.  Verify live `/health` (with `database: "connected"`), `/`, `/admin`, and `/api/health` on Cloudflare Workers.
+4.  Mark Phase 1 `Completed --- verified` and request owner approval before starting Phase 2 (Authentication and security).
 
 ------------------------------------------------------------------------
 

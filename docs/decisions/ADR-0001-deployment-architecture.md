@@ -20,8 +20,8 @@ Cloudflare Workers executes in V8 isolates (`workerd`) with a free-tier limit of
 
 ## Verification Evidence
 
-- `pnpm --filter @king-virtuous/web check` (`vinext check`): 0 compatibility issues (94% score, 1 partial on `reactStrictMode` in App Router).
-- `pnpm --filter @king-virtuous/web build` (`vite build`): RSC, SSR, and client chunks compiled cleanly.
+- `npm run check -w @king-virtuous/web` (`vinext check`): 0 compatibility issues (94% score, 1 partial on `reactStrictMode` in App Router).
+- `npm run build -w @king-virtuous/web` (`vite build`): RSC, SSR, and client chunks compiled cleanly.
 - `vite preview --host 127.0.0.1 --port 4173` (`workerd`): `/`, `/admin`, and `/api/health` all returned HTTP `200`.
 - `wrangler dev --port 8789` (`workerd`): `apps/api` `/` and `/health` both returned HTTP `200`.
 - Pending: Live `wrangler deploy` and live Neon `SELECT 1` / `db:migrate` once owner authenticates Wrangler and configures `DATABASE_URL`.

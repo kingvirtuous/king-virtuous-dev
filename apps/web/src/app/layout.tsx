@@ -3,15 +3,60 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "King Virtuous — Phase 1 Foundation",
+  title: "King Virtuous — Developer & Designer",
   description:
-    "King Virtuous personal brand website and private business management platform (Phase 1 technical foundation).",
+    "Personal portfolio and web engineering studio of King Virtuous — building modern web applications, business websites, and visual brand identities.",
+  openGraph: {
+    title: "King Virtuous — Developer & Designer",
+    description:
+      "Modern web applications, business websites, e-commerce, and brand design by King Virtuous.",
+    type: "website",
+  },
 };
+
+const themeInitScript = `
+(function() {
+  try {
+    var path = window.location.pathname || "/";
+    if (path.indexOf("/admin") === 0) {
+      document.documentElement.setAttribute("data-theme", "light");
+      return;
+    }
+    var saved = localStorage.getItem("kv-theme");
+    if (saved === "dark" || saved === "light") {
+      document.documentElement.setAttribute("data-theme", saved);
+      return;
+    }
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.setAttribute("data-theme", prefersDark ? "dark" : "light");
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body className="min-h-screen antialiased">{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet"
+        />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body
+        className="min-h-screen antialiased"
+        style={
+          {
+            "--font-sans": '"Plus Jakarta Sans"',
+            "--font-display": '"Space Grotesk"',
+            "--font-mono": '"JetBrains Mono"',
+          } as React.CSSProperties
+        }
+      >
+        {children}
+      </body>
     </html>
   );
 }

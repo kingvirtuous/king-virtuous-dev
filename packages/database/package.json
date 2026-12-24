@@ -19,7 +19,7 @@
     "drizzle-orm": "^0.45.4"
   },
   "devDependencies": {
-    "@king-virtuous/config": "workspace:*",
+    "@king-virtuous/config": "*",
     "@types/node": "^22.0.0",
     "dotenv": "^16.4.7",
     "drizzle-kit": "^0.31.11",

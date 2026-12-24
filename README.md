@@ -24,17 +24,15 @@ king-virtuous-dev/
 ## Prerequisites
 
 - **Node.js** `>= 20` (developed on `v26.13.1`)
-- **pnpm** `>= 9` (pinned at `12.25.1`)
+- **npm** `>= 10` (pinned via `packageManager` to `npm@11.20.0`)
 - **Cloudflare account** (free Workers tier)
 - **Neon PostgreSQL account** (free tier)
-
-> **Windows PowerShell note:** If PowerShell blocks `pnpm.ps1`, run commands via `pnpm.cmd` or `cmd /c "pnpm ..."`.
 
 ## Quick Start
 
 1. Install dependencies:
    ```bash
-   pnpm install
+   npm install
    ```
 2. Copy environment templates (never commit `.env` or `.dev.vars`):
    - `packages/database/.env.example` -> `packages/database/.env`
@@ -42,15 +40,15 @@ king-virtuous-dev/
    - `apps/web/.env.example` -> `apps/web/.env.local`
 3. Verify the workspace:
    ```bash
-   pnpm typecheck
-   pnpm lint
-   pnpm test
-   pnpm build
+   npm run typecheck
+   npm run lint
+   npm run test
+   npm run build
    ```
 4. Start local development servers:
    ```bash
-   pnpm dev:api
-   pnpm dev:web
+   npm run dev:api
+   npm run dev:web
    ```
 
 See [Local Development Guide](./docs/operations/local-development.md) for detailed instructions, database migrations, and Cloudflare deployment steps.

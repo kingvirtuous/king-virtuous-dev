@@ -1,7 +1,7 @@
 # ADR-0001: Deployment & Runtime Architecture (Phase 1)
 
 - **Date:** 2026-12-01
-- **Status:** Accepted (locally verified in `workerd`; live cloud deployment pending owner `wrangler login` and Neon `DATABASE_URL`)
+- **Status:** Accepted (locally verified in `workerd`; initial Neon migration applied; API Worker deployed but live DB health fails; web deployment pending)
 
 ## Context
 
@@ -24,4 +24,7 @@ Cloudflare Workers executes in V8 isolates (`workerd`) with a free-tier limit of
 - `npm run build -w @king-virtuous/web` (`vite build`): RSC, SSR, and client chunks compiled cleanly.
 - `vite preview --host 127.0.0.1 --port 4173` (`workerd`): `/`, `/admin`, and `/api/health` all returned HTTP `200`.
 - `wrangler dev --port 8789` (`workerd`): `apps/api` `/` and `/health` both returned HTTP `200`.
-- Pending: Live `wrangler deploy` and live Neon `SELECT 1` / `db:migrate` once owner authenticates Wrangler and configures `DATABASE_URL`.
+- 2026-12-24: `npm run db:migrate -w @king-virtuous/database` applied the initial migration; a read-only Neon query confirmed `public.users` exists.
+- 2026-12-24: Owner confirmed local API `/health` reports `database: "connected"` using the Neon connection configured in `apps/api/.dev.vars`.
+- 2026-12-24: Wrangler deployed `king-virtuous-api` and reported successful upload of its `DATABASE_URL` secret; live `/health` returned HTTP 503 with `database: "error"`.
+- Pending: Re-upload the rotated API secret and verify live database health; update/deploy the web Worker with the replacement `@vinext/cloudflare` deploy CLI; run live smoke checks.

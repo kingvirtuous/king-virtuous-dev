@@ -43,7 +43,27 @@ export function createApp() {
       try {
         await checkDatabaseConnection(databaseUrl);
         database = "connected";
-      } catch {
+      } catch (error) {
+        const errors: Array<{ name: string; message: string; code?: string }> = [];
+        let currentError: unknown = error;
+
+        while (currentError instanceof Error) {
+          const code =
+            "code" in currentError && typeof currentError.code === "string"
+              ? currentError.code
+              : undefined;
+          errors.push({
+            name: currentError.name,
+            message: currentError.message,
+            ...(code ? { code } : {}),
+          });
+          currentError = currentError.cause;
+        }
+
+        const details = JSON.stringify(
+          errors.length > 0 ? errors : [{ name: "UnknownError", message: String(error) }],
+        ).replace(/postgres(?:ql)?:\/\/[^\s"'\\\]]+/gi, "[connection string redacted]");
+        console.error("Database health check failed:", details);
         database = "error";
       }
     }

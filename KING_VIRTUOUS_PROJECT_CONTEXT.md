@@ -23,7 +23,7 @@
   Planning status                     Phase 1 approved and in progress
                                       (local foundation verified)
 
-  Last context update                 2026-12-02
+  Last context update                 2026-12-24
 
   Business timezone                   `Africa/Lagos` (WAT, UTC+1)
 
@@ -2006,12 +2006,12 @@ inspection.
   Central system specification   Prepared
   Implementation approval        Phase 1 approved by owner
   Repository inspection          Completed (branch `upgrading`)
-  Code implementation            Phase 1 foundation implemented (local verification passed; cloud deploy & Neon DB ping pending credentials)
-  Deployment                     Local `workerd` preview verified; live Cloudflare Workers deploy pending `wrangler login`
+  Code implementation            Phase 1 foundation implemented; local Neon migration and API health check verified; API Worker deployed but remote DB health is failing; web deployment pending
+  Deployment                     Local `workerd` preview verified; API Worker deployed; web Worker and live DB health verification pending
 
 ## 20.2 Phase tracker
 
--   [ ] Phase 1 --- Project foundation *(In progress — local monorepo, packages, apps, tests, builds, and `workerd` runtime verified; pending live Neon `DATABASE_URL` migration/ping and Cloudflare Workers deployment)*
+-   [ ] Phase 1 --- Project foundation *(In progress — local monorepo, packages, apps, tests, builds, and `workerd` runtime verified; Neon migration applied and local API `/health` reports `database: "connected"`; API Worker is deployed but live `/health` returns `database: "error"`; web deployment pending)*
 -   [ ] Phase 2 --- Authentication and security
 -   [ ] Phase 3 --- Public website
 -   [ ] Phase 4 --- Admin business management
@@ -2048,16 +2048,19 @@ These are planning completions, not implementation completions.
 **Current task:** Implemented the public landing page (`apps/web/src/app/page.tsx`) with all 9 homepage sections, floating scroll-compacting navbar, light/dark theme toggle, category-filtered portfolio showcase, quick enquiry launcher, floating WhatsApp/back-to-top actions, and custom 404 page; verified via `tsc --noEmit`, `eslint .`, `vitest run` (5/5 tests in `apps/web`), `vite build`, and local `workerd` preview (`/` `200`, `/admin` `200`, `/api/health` `200`, unknown route `404`).
 
 **Remaining items before Phase 2:**
--   Owner configures `packages/database/.env` and `apps/api/.dev.vars` (or Cloudflare Worker secrets) with Neon `DATABASE_URL` and verifies `db:migrate` + live `/health` DB ping.
--   Owner authenticates Wrangler (`wrangler login`) and deploys `apps/api` and `apps/web` to `kingvirtuous.workers.dev` for live cloud smoke testing.
+-   Neon `DATABASE_URL` is configured locally in `packages/database/.env`; `npm run db:migrate -w @king-virtuous/database` succeeded and a read-only Neon query verified `public.users` exists.
+-   Owner confirmed the local API `/health` reports `database: "connected"` using Neon credentials from `apps/api/.dev.vars`.
+-   API Worker `king-virtuous-api` deployed successfully and its `DATABASE_URL` secret was uploaded, but the live `/health` endpoint returned HTTP 503 with `database: "error"`; re-upload the rotated URL and verify the remote connection.
+-   Web Worker deployment needs the new `@vinext/cloudflare` deploy CLI; `apps/web/package.json` was updated to use the pinned CLI package.
+-   Wrangler authentication is confirmed by the successful API Worker secret upload; finish API health verification and deploy `apps/web` for live cloud smoke testing.
 -   Supply real owner portrait and project screenshot assets when ready (`apps/web` currently reserves clean placeholder slots without fabricating images).
 -   See `docs/decisions/ADR-0001-deployment-architecture.md` and `docs/operations/local-development.md`.
 
 ## 20.5 Next actions
 
-1.  Owner supplies `DATABASE_URL` locally in `.env` / `.dev.vars` (never committed) and runs `npm run db:migrate -w @king-virtuous/database` to apply `0000_illegal_epoch.sql`.
-2.  Owner authenticates Wrangler (`wrangler login`), sets `DATABASE_URL` secret on `king-virtuous-api`, and deploys both Workers (`apps/api` and `apps/web`).
-3.  Verify live `/health` (with `database: "connected"`), `/`, `/admin`, and `/api/health` on Cloudflare Workers.
+1.  Re-upload the rotated Neon connection string to the API Worker using `wrangler secret put DATABASE_URL`; enter only the raw URL, without quotes or the `DATABASE_URL=` prefix.
+2.  Confirm the live API `/health` returns HTTP 200 with `database: "connected"`.
+3.  Deploy the web Worker with the updated `npm run deploy -w @king-virtuous/web` command, then smoke-test `/`, `/admin`, and `/api/health`.
 4.  Mark Phase 1 `Completed --- verified` and request owner approval before starting Phase 2 (Authentication and security).
 
 ------------------------------------------------------------------------

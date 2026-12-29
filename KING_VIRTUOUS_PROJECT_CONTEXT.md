@@ -23,7 +23,7 @@
   Planning status                     Phase 1 approved and in progress
                                       (local foundation verified)
 
-  Last context update                 2026-12-24
+  Last context update                 2026-12-26
 
   Business timezone                   `Africa/Lagos` (WAT, UTC+1)
 
@@ -2006,13 +2006,13 @@ inspection.
   Central system specification   Prepared
   Implementation approval        Phase 1 approved by owner
   Repository inspection          Completed (branch `upgrading`)
-  Code implementation            Phase 1 foundation implemented; local Neon migration and API health check verified; API Worker deployed but remote DB health is failing; web deployment pending
-  Deployment                     Local `workerd` preview verified; API Worker deployed; web Worker and live DB health verification pending
+  Code implementation            Phase 1 foundation and public landing page implemented; local Neon migration and local/live API database health verified; both Workers deployed and smoke-tested
+  Deployment                     API Worker and web Worker deployed; live API and web routes verified
 
 ## 20.2 Phase tracker
 
--   [ ] Phase 1 --- Project foundation *(In progress — local monorepo, packages, apps, tests, builds, and `workerd` runtime verified; Neon migration applied and local API `/health` reports `database: "connected"`; API Worker is deployed but live `/health` returns `database: "error"`; web deployment pending)*
--   [ ] Phase 2 --- Authentication and security
+-   [x] Phase 1 --- Project foundation *(Completed — local monorepo, packages, apps, tests, builds, and `workerd` runtime verified; Neon migration applied; local and deployed API `/health` report `database: "connected"`; web Worker deployed and live `/`, `/admin`, `/api/health`, and unknown-route responses verified.)*
+-   [ ] Phase 2 --- Authentication and security *(Owner approved Better Auth and local-only first-owner provisioning on 2026-12-26. Implementation is in progress; the auth migration is generated but has not been applied to Neon.)*
 -   [ ] Phase 3 --- Public website
 -   [ ] Phase 4 --- Admin business management
 -   [ ] Phase 5 --- Sales and finance
@@ -2043,25 +2043,18 @@ These are planning completions, not implementation completions.
 
 ## 20.4 Current work
 
-**Current phase:** Phase 1 foundation + Public Landing Page (`apps/web` `/`) requested early by owner.
+**Current phase:** Phase 2 Authentication and Security, approved by the owner on 2026-12-26; implementation and local verification are in progress.
 
-**Current task:** Implemented the public landing page (`apps/web/src/app/page.tsx`) with all 9 homepage sections, floating scroll-compacting navbar, light/dark theme toggle, category-filtered portfolio showcase, quick enquiry launcher, floating WhatsApp/back-to-top actions, and custom 404 page; verified via `tsc --noEmit`, `eslint .`, `vitest run` (5/5 tests in `apps/web`), `vite build`, and local `workerd` preview (`/` `200`, `/admin` `200`, `/api/health` `200`, unknown route `404`).
+**Completed task:** Phase 1 foundation and public landing page implemented and verified. Typecheck, lint, tests, production builds, local `workerd` routes, Neon migration, local/deployed API database health, and deployed web routes all passed. The web Worker is at `https://king-virtuous.kingvirtuous.workers.dev`.
 
-**Remaining items before Phase 2:**
--   Neon `DATABASE_URL` is configured locally in `packages/database/.env`; `npm run db:migrate -w @king-virtuous/database` succeeded and a read-only Neon query verified `public.users` exists.
--   Owner confirmed the local API `/health` reports `database: "connected"` using Neon credentials from `apps/api/.dev.vars`.
--   API Worker `king-virtuous-api` deployed successfully and its `DATABASE_URL` secret was uploaded, but the live `/health` endpoint returned HTTP 503 with `database: "error"`; re-upload the rotated URL and verify the remote connection.
--   Web Worker deployment needs the new `@vinext/cloudflare` deploy CLI; `apps/web/package.json` was updated to use the pinned CLI package.
--   Wrangler authentication is confirmed by the successful API Worker secret upload; finish API health verification and deploy `apps/web` for live cloud smoke testing.
--   Supply real owner portrait and project screenshot assets when ready (`apps/web` currently reserves clean placeholder slots without fabricating images).
--   See `docs/decisions/ADR-0001-deployment-architecture.md` and `docs/operations/local-development.md`.
+**Phase 2 design checkpoint:** Better Auth 1.7.32 is selected. The API mounts Better Auth through Hono and uses Drizzle with the existing Neon HTTP driver; public sign-up is disabled. The web Worker proxies auth and admin-session requests same-origin to keep browser session cookies first-party. A local interactive bootstrap command provisions the first owner only when the users table is empty. The admin requires TOTP MFA, with one-time recovery codes. Drizzle migration `0001_tiny_wendell_rand.sql` has been generated and reviewed; it has **not** been applied to Neon. Email-based password recovery remains deferred until a sender is configured.
 
 ## 20.5 Next actions
 
-1.  Re-upload the rotated Neon connection string to the API Worker using `wrangler secret put DATABASE_URL`; enter only the raw URL, without quotes or the `DATABASE_URL=` prefix.
-2.  Confirm the live API `/health` returns HTTP 200 with `database: "connected"`.
-3.  Deploy the web Worker with the updated `npm run deploy -w @king-virtuous/web` command, then smoke-test `/`, `/admin`, and `/api/health`.
-4.  Mark Phase 1 `Completed --- verified` and request owner approval before starting Phase 2 (Authentication and security).
+1.  Finish targeted auth typechecks, tests, and build validation; review the generated migration.
+2.  After owner review, apply the migration, set local and Cloudflare `BETTER_AUTH_SECRET` values, then run `npm run auth:bootstrap -w @king-virtuous/api`.
+3.  Deploy and verify sign-in, TOTP enrollment/challenge, sign-out, and rejection of unauthenticated admin access; do not enable public sign-up.
+4.  See `docs/decisions/ADR-0001-deployment-architecture.md` and `docs/operations/local-development.md` for deployment and local-development details.
 
 ------------------------------------------------------------------------
 

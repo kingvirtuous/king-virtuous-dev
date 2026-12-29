@@ -1,7 +1,7 @@
 # ADR-0001: Deployment & Runtime Architecture (Phase 1)
 
 - **Date:** 2026-12-01
-- **Status:** Accepted (locally verified in `workerd`; initial Neon migration applied; API Worker deployed but live DB health fails; web deployment pending)
+- **Status:** Accepted (Phase 1 deployment verified on 2026-12-26: Neon migration applied, API Worker database health connected, and web Worker routes smoke-tested)
 
 ## Context
 
@@ -26,5 +26,5 @@ Cloudflare Workers executes in V8 isolates (`workerd`) with a free-tier limit of
 - `wrangler dev --port 8789` (`workerd`): `apps/api` `/` and `/health` both returned HTTP `200`.
 - 2026-12-24: `npm run db:migrate -w @king-virtuous/database` applied the initial migration; a read-only Neon query confirmed `public.users` exists.
 - 2026-12-24: Owner confirmed local API `/health` reports `database: "connected"` using the Neon connection configured in `apps/api/.dev.vars`.
-- 2026-12-24: Wrangler deployed `king-virtuous-api` and reported successful upload of its `DATABASE_URL` secret; live `/health` returned HTTP 503 with `database: "error"`.
-- Pending: Re-upload the rotated API secret and verify live database health; update/deploy the web Worker with the replacement `@vinext/cloudflare` deploy CLI; run live smoke checks.
+- 2026-12-25: Owner confirmed deployed API `/health` returns HTTP 200 with `database: "connected"`.
+- 2026-12-26: Deployed the web Worker at `https://king-virtuous.kingvirtuous.workers.dev`; live `/`, `/admin`, and `/api/health` returned HTTP 200, and an unknown route returned HTTP 404. The API `/health` continued to return HTTP 200 with `database: "connected"`.

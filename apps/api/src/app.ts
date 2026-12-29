@@ -2,11 +2,26 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { checkDatabaseConnection } from "@king-virtuous/database";
 import { healthResponseSchema, type HealthResponse } from "@king-virtuous/shared";
+import { createAuth, isAuthConfigured, type AuthEnvironment } from "./auth.js";
 
-export interface ApiBindings {
+export interface ApiBindings extends AuthEnvironment {
   APP_ENV?: string;
   CORS_ORIGIN?: string;
-  DATABASE_URL?: string;
+}
+
+const authInstances = new WeakMap<ApiBindings, ReturnType<typeof createAuth>>();
+
+function redactConnectionString(message: string): string {
+  return message.replace(/postgres(?:ql)?:\/\/[^\s"'\\\]]+/gi, "[connection string redacted]");
+}
+
+function getAuth(env: ApiBindings) {
+  const cached = authInstances.get(env);
+  if (cached) return cached;
+
+  const auth = createAuth(env);
+  authInstances.set(env, auth);
+  return auth;
 }
 
 /**
@@ -17,14 +32,60 @@ export function createApp() {
   const app = new Hono<{ Bindings: ApiBindings }>();
 
   app.use("*", async (c, next) => {
-    const allowedOrigin = c.env?.CORS_ORIGIN || "http://localhost:3000";
+    const allowedOrigins = (c.env?.CORS_ORIGIN || "http://localhost:3000")
+      .split(",")
+      .map((origin) => origin.trim())
+      .filter(Boolean);
     const corsMiddleware = cors({
-      origin: allowedOrigin,
+      origin: (origin) => (origin && allowedOrigins.includes(origin) ? origin : ""),
       allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-      allowHeaders: ["Content-Type", "Authorization"],
+      allowHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
       credentials: true,
+      maxAge: 600,
     });
     return corsMiddleware(c, next);
+  });
+
+  app.use("/api/auth/*", async (c, next) => {
+    await next();
+    c.header("Cache-Control", "no-store");
+  });
+
+  app.use("/api/admin/*", async (c, next) => {
+    await next();
+    c.header("Cache-Control", "no-store");
+  });
+
+  app.all("/api/auth/*", (c) => {
+    if (!isAuthConfigured(c.env)) {
+      return c.json({ error: "Authentication is not configured." }, 503);
+    }
+
+    return getAuth(c.env).handler(c.req.raw);
+  });
+
+  app.get("/api/admin/session", async (c) => {
+    if (!isAuthConfigured(c.env)) {
+      return c.json({ error: "Authentication is not configured." }, 503);
+    }
+
+    const auth = getAuth(c.env);
+    const session = await auth.api.getSession({ headers: c.req.raw.headers });
+    if (!session) {
+      return c.json({ error: "Authentication required." }, 401);
+    }
+
+    if (!session.user.twoFactorEnabled) {
+      return c.json({ error: "Two-factor authentication is required." }, 403);
+    }
+
+    return c.json({
+      user: {
+        id: session.user.id,
+        name: session.user.name,
+        email: session.user.email,
+      },
+    });
   });
 
   app.get("/", (c) => {
@@ -60,9 +121,11 @@ export function createApp() {
           currentError = currentError.cause;
         }
 
-        const details = JSON.stringify(
-          errors.length > 0 ? errors : [{ name: "UnknownError", message: String(error) }],
-        ).replace(/postgres(?:ql)?:\/\/[^\s"'\\\]]+/gi, "[connection string redacted]");
+        const details = redactConnectionString(
+          JSON.stringify(
+            errors.length > 0 ? errors : [{ name: "UnknownError", message: String(error) }],
+          ),
+        );
         console.error("Database health check failed:", details);
         database = "error";
       }
@@ -83,7 +146,8 @@ export function createApp() {
   });
 
   app.onError((err, c) => {
-    console.error("Unhandled API error:", err instanceof Error ? err.message : "Unknown error");
+    const message = err instanceof Error ? err.message : "Unknown error";
+    console.error("Unhandled API error:", redactConnectionString(message));
     return c.json({ error: "Internal Server Error" }, 500);
   });
 

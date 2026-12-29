@@ -5,10 +5,12 @@
   "compatibility_date": "2026-11-27",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
-    "enabled": true
+    "enabled": true,
   },
   "vars": {
-    "APP_ENV": "development",
-    "CORS_ORIGIN": "http://localhost:3000"
-  }
+    "APP_ENV": "production",
+    "BETTER_AUTH_URL": "https://king-virtuous-api.kingvirtuous.workers.dev",
+    "CORS_ORIGIN": "https://king-virtuous.kingvirtuous.workers.dev",
+    "TRUSTED_ORIGINS": "https://king-virtuous.kingvirtuous.workers.dev",
+  },
 }

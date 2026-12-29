@@ -1,3 +1,7 @@
 # Local Cloudflare Worker development variables (never commit .dev.vars)
 DATABASE_URL="postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require"
+APP_ENV="development"
 CORS_ORIGIN="http://localhost:3000"
+BETTER_AUTH_URL="http://localhost:8787"
+BETTER_AUTH_SECRET="replace-with-a-random-secret-at-least-32-characters"
+TRUSTED_ORIGINS="http://localhost:3000"

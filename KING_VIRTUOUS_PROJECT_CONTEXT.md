@@ -2006,13 +2006,13 @@ inspection.
   Central system specification   Prepared
   Implementation approval        Phase 1 approved by owner
   Repository inspection          Completed (branch `upgrading`)
-  Code implementation            Phase 1 foundation and public landing page implemented; local Neon migration and local/live API database health verified; both Workers deployed and smoke-tested
-  Deployment                     API Worker and web Worker deployed; live API and web routes verified
+  Code implementation            Phase 1 foundation and public landing page implemented; Phase 2 authentication, Neon migration, first-owner provisioning, and local TOTP sign-in completed
+  Deployment                     Phase 1 API and web Workers deployed; Phase 2 authentication changes still need production secrets, deployment, and smoke tests
 
 ## 20.2 Phase tracker
 
 -   [x] Phase 1 --- Project foundation *(Completed — local monorepo, packages, apps, tests, builds, and `workerd` runtime verified; Neon migration applied; local and deployed API `/health` report `database: "connected"`; web Worker deployed and live `/`, `/admin`, `/api/health`, and unknown-route responses verified.)*
--   [ ] Phase 2 --- Authentication and security *(Owner approved Better Auth and local-only first-owner provisioning on 2026-12-26. Implementation is in progress; the auth migration is generated but has not been applied to Neon.)*
+-   [ ] Phase 2 --- Authentication and security *(Better Auth implementation, Neon migration, first-owner provisioning, and local password/TOTP sign-in verified on 2026-12-30. Production secrets, deployment, and production auth/recovery checks remain.)*
 -   [ ] Phase 3 --- Public website
 -   [ ] Phase 4 --- Admin business management
 -   [ ] Phase 5 --- Sales and finance
@@ -2043,17 +2043,17 @@ These are planning completions, not implementation completions.
 
 ## 20.4 Current work
 
-**Current phase:** Phase 2 Authentication and Security, approved by the owner on 2026-12-26; implementation and local verification are in progress.
+**Current phase:** Phase 2 Authentication and Security, approved by the owner on 2026-12-26; implementation and local password/TOTP sign-in are verified. Production rollout remains.
 
 **Completed task:** Phase 1 foundation and public landing page implemented and verified. Typecheck, lint, tests, production builds, local `workerd` routes, Neon migration, local/deployed API database health, and deployed web routes all passed. The web Worker is at `https://king-virtuous.kingvirtuous.workers.dev`.
 
-**Phase 2 design checkpoint:** Better Auth 1.7.32 is selected. The API mounts Better Auth through Hono and uses Drizzle with the existing Neon HTTP driver; public sign-up is disabled. The web Worker proxies auth and admin-session requests same-origin to keep browser session cookies first-party. A local interactive bootstrap command provisions the first owner only when the users table is empty. The admin requires TOTP MFA, with one-time recovery codes. Drizzle migration `0001_tiny_wendell_rand.sql` has been generated and reviewed; it has **not** been applied to Neon. Email-based password recovery remains deferred until a sender is configured.
+**Phase 2 checkpoint:** Better Auth 1.7.32 is implemented. The API mounts Better Auth through Hono and uses Drizzle with the existing Neon HTTP driver; public sign-up is disabled. The web app proxies auth and admin-session requests same-origin to keep browser session cookies first-party. The reviewed migration `0001_tiny_wendell_rand.sql` has been applied to Neon, the first owner has been provisioned, and local password sign-in plus TOTP enrollment/verification have been completed. Recovery codes are generated during enrollment; production recovery verification remains. Email-based password recovery remains deferred until a sender is configured.
 
 ## 20.5 Next actions
 
-1.  Finish targeted auth typechecks, tests, and build validation; review the generated migration.
-2.  After owner review, apply the migration, set local and Cloudflare `BETTER_AUTH_SECRET` values, then run `npm run auth:bootstrap -w @king-virtuous/api`.
-3.  Deploy and verify sign-in, TOTP enrollment/challenge, sign-out, and rejection of unauthenticated admin access; do not enable public sign-up.
+1.  Set a high-entropy Cloudflare `BETTER_AUTH_SECRET` for the API Worker. Because local auth data and production share the same Neon database, use the same secret as `apps/api/.dev.vars` so Better Auth can decrypt the enrolled TOTP and recovery-code data. Confirm the API Worker has its `DATABASE_URL` secret.
+2.  Deploy the API and web Workers, then verify production sign-in, TOTP, sign-out, and unauthenticated admin rejection. Verify recovery codes without sharing them; keep public sign-up disabled.
+3.  After Phase 2 production checks pass, begin Phase 3 --- Public website, using the approved content and visual direction.
 4.  See `docs/decisions/ADR-0001-deployment-architecture.md` and `docs/operations/local-development.md` for deployment and local-development details.
 
 ------------------------------------------------------------------------

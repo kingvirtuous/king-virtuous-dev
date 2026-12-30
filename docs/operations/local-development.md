@@ -19,8 +19,12 @@ Copy from `apps/api/.dev.vars.example`:
 - `BETTER_AUTH_URL` — API origin; locally this is `http://localhost:8787`.
 - `BETTER_AUTH_SECRET` — A random secret of at least 32 characters. Generate locally with `node -p "require('node:crypto').randomBytes(32).toString('base64url')"` and never share or commit it.
 
+Better Auth encrypts TOTP secrets and recovery codes with `BETTER_AUTH_SECRET`. If local and production environments share the same Neon database, configure the same secret in both environments. Use different secrets only with separate databases.
+
 ### `apps/web/.env.local`
+
 Copy from `apps/web/.env.example`:
+
 - `NEXT_PUBLIC_APP_URL` — Public URL of the web app (`http://localhost:3000` locally).
 - `NEXT_PUBLIC_API_URL` — API Worker origin (`http://localhost:8787` locally). The browser uses same-origin `/api` routes on the web Worker, which proxies to this API origin so auth cookies remain first-party.
 
@@ -49,6 +53,8 @@ npm run auth:bootstrap -w @king-virtuous/api
 Use a private password manager to save the one-time recovery codes displayed during authenticator setup.
 
 ## 3. Running Locally
+
+The web dev server stores Vite's dependency cache in the operating system's temporary directory to avoid Windows file-lock errors in the workspace.
 
 Start the Hono API Worker (`http://localhost:8787`):
 
@@ -79,7 +85,7 @@ npm run dev:web
    npm exec -w @king-virtuous/api -- wrangler secret put DATABASE_URL
    npm exec -w @king-virtuous/api -- wrangler secret put BETTER_AUTH_SECRET
    ```
-   The auth secret must be a high-entropy random value of at least 32 characters. Do not reuse the local secret. The exact deployed web and API origins are configured in the Wrangler files; update both if the Worker hostnames change.
+   The auth secret must be a high-entropy random value of at least 32 characters. If production shares the local Neon database, enter the same value configured in `apps/api/.dev.vars`; Better Auth needs it to decrypt the stored TOTP and recovery-code data. Use a different secret only when production has a separate database. The exact deployed web and API origins are configured in the Wrangler files; update both if the Worker hostnames change.
 3. Deploy `apps/api` and `apps/web`:
    ```bash
    npm run deploy -w @king-virtuous/api

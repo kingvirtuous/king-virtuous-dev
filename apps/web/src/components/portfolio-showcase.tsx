@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Layers, Palette } from "lucide-react";
+import { ArrowUpRight, Layers } from "lucide-react";
 import { cn } from "@king-virtuous/ui";
 import {
-  DESIGN_WORK_ITEMS,
   PORTFOLIO_FILTERS,
   PORTFOLIO_PROJECTS,
   type PortfolioCategory,
@@ -18,16 +17,9 @@ export function PortfolioShowcase() {
       ? PORTFOLIO_PROJECTS
       : PORTFOLIO_PROJECTS.filter((project) => project.category === activeCategory);
 
-  const showDesignGallery = activeCategory === "all" || activeCategory === "design_brand";
-
   return (
     <div className="space-y-10">
-      {/* Category Filter Pills (no portfolio search per specification) */}
-      <div
-        role="tablist"
-        aria-label="Filter projects by category"
-        className="flex flex-wrap gap-2"
-      >
+      <div role="tablist" aria-label="Filter projects by category" className="flex flex-wrap gap-2">
         {PORTFOLIO_FILTERS.map((filter) => {
           const isActive = activeCategory === filter.id;
           return (
@@ -50,42 +42,40 @@ export function PortfolioShowcase() {
         })}
       </div>
 
-      {/* Projects Grid */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
         {filteredProjects.map((project) => (
           <article
             key={project.id}
-            className={cn(
-              "group flex flex-col overflow-hidden rounded-[var(--kv-radius-lg)] border border-[var(--kv-border)] bg-[var(--kv-surface)] transition-transform duration-300 hover:-translate-y-1 hover:border-[var(--kv-border-strong)] hover:shadow-lg",
-              project.featured && activeCategory === "all" && "lg:col-span-1",
-            )}
+            className="group flex flex-col overflow-hidden rounded-[var(--kv-radius-lg)] border border-[var(--kv-border)] bg-[var(--kv-surface)] transition-transform duration-300 hover:-translate-y-1 hover:border-[var(--kv-border-strong)] hover:shadow-lg"
           >
-            {/* Visual Preview Header (screenshot asset slot) */}
             <div
-              className="relative flex h-44 flex-col justify-between overflow-hidden p-5 text-white"
+              className="flex items-center justify-between gap-2 px-5 py-3 text-white"
               style={{
                 background: `linear-gradient(135deg, ${project.accentFrom}, ${project.accentTo})`,
               }}
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="rounded-full bg-black/25 px-3 py-1 text-xs font-medium backdrop-blur-sm">
-                  {project.categoryLabel}
+              <span className="rounded-full bg-black/25 px-3 py-1 text-xs font-medium backdrop-blur-sm">
+                {project.categoryLabel}
+              </span>
+              {project.featured ? (
+                <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide uppercase backdrop-blur-sm">
+                  Featured
                 </span>
-                {project.featured ? (
-                  <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide uppercase backdrop-blur-sm">
-                    Featured
-                  </span>
-                ) : null}
-              </div>
+              ) : null}
+            </div>
 
-              <div className="flex items-end justify-between gap-2">
-                <div className="rounded-xl bg-black/20 px-3 py-2 backdrop-blur-sm">
-                  <div className="flex items-center gap-1.5 text-xs text-white/90">
-                    <Layers className="h-3.5 w-3.5" />
-                    <span>Live web project</span>
-                  </div>
-                </div>
-                <span className="font-mono text-[11px] text-white/75">Screenshot slot</span>
+            <div className="relative h-72 overflow-hidden bg-[var(--kv-bg-subtle)] sm:h-80 lg:h-[360px]">
+              <iframe
+                src={project.liveUrl}
+                title={`${project.title} live website preview`}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                sandbox="allow-forms allow-popups allow-same-origin allow-scripts"
+                className="h-full w-full border-0 bg-white"
+              />
+              <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
+                <Layers className="h-3.5 w-3.5" />
+                <span>Interactive preview</span>
               </div>
             </div>
 
@@ -117,7 +107,7 @@ export function PortfolioShowcase() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--kv-accent-primary)] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--kv-focus-ring)]"
                 >
-                  <span>Live Demo</span>
+                  <span>Open full project</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
                 <span className="text-xs text-[var(--kv-text-muted)]">Case study in Phase 3</span>
@@ -126,46 +116,6 @@ export function PortfolioShowcase() {
           </article>
         ))}
       </div>
-
-      {/* Graphic Design & Brand Archive (shown in portfolio only, not as a standalone service) */}
-      {showDesignGallery ? (
-        <div className="rounded-[var(--kv-radius-lg)] border border-[var(--kv-border)] bg-[var(--kv-bg-subtle)] p-6 sm:p-8">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[image:var(--kv-gradient-brand-soft)] text-[var(--kv-accent-primary)]">
-                <Palette className="h-4 w-4" />
-              </span>
-              <div>
-                <h3 className="font-display text-lg font-bold">Graphic Design & Brand Archive</h3>
-                <p className="text-xs text-[var(--kv-text-muted)]">
-                  Visual identities, logos, and campaign creatives (image assets ready to attach)
-                </p>
-              </div>
-            </div>
-            <a
-              href="https://vicgraphics.netlify.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--kv-accent-secondary)] hover:underline"
-            >
-              <span>View VicGraphics Archive</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-          </div>
-
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-            {DESIGN_WORK_ITEMS.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-[var(--kv-border)] bg-[var(--kv-surface)] p-3.5 transition-colors hover:border-[var(--kv-border-strong)]"
-              >
-                <p className="text-xs font-semibold text-[var(--kv-text)]">{item.title}</p>
-                <p className="mt-1 text-[11px] text-[var(--kv-text-muted)]">{item.discipline}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      ) : null}
     </div>
   );
 }

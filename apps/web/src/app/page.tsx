@@ -50,8 +50,8 @@ export default function HomePage() {
               </div>
 
               <h1 className="font-display mt-6 text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl lg:text-6xl">
-                Building <span className="kv-gradient-text">full-stack applications</span>,
-                websites &amp; intuitive digital experiences.
+                Building <span className="kv-gradient-text">full-stack applications</span>, websites
+                &amp; intuitive digital experiences.
               </h1>
 
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--kv-text-muted)] sm:text-lg">
@@ -81,7 +81,7 @@ export default function HomePage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Code2 className="h-4 w-4 text-[var(--kv-accent-secondary)]" />
-                  <span>7 Live Projects &amp; 10 Brand Designs</span>
+                  <span>4 Selected Projects</span>
                 </div>
               </div>
             </div>
@@ -123,7 +123,10 @@ export default function HomePage() {
         </section>
 
         {/* 2. ABOUT INTRODUCTION */}
-        <section id="about" className="scroll-mt-24 border-t border-[var(--kv-border)] py-20 sm:py-24">
+        <section
+          id="about"
+          className="scroll-mt-24 border-t border-[var(--kv-border)] py-20 sm:py-24"
+        >
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <p className="font-mono text-xs font-semibold tracking-wider text-[var(--kv-accent-primary)] uppercase">
@@ -148,7 +151,7 @@ export default function HomePage() {
                 <div className="rounded-[var(--kv-radius-md)] border border-[var(--kv-border)] bg-[var(--kv-bg-subtle)] p-4">
                   <p className="text-xs font-semibold text-[var(--kv-text)]">Design + Code</p>
                   <p className="mt-1 text-sm text-[var(--kv-text-muted)]">
-                    Responsive interfaces, logos, and brand identity systems.
+                    User-focused UI/UX, accessible interfaces, and responsive layouts.
                   </p>
                 </div>
               </div>
@@ -168,12 +171,12 @@ export default function HomePage() {
                   02 // Selected Work
                 </p>
                 <h2 className="font-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-                  Projects &amp; Visual Craft
+                  Selected Projects
                 </h2>
               </div>
               <p className="max-w-md text-sm text-[var(--kv-text-muted)]">
-                Real web applications, educational resources, and brand design work. Filter by
-                category to explore live demos.
+                Explore live previews of web applications, websites, and educational projects. Open
+                any project to view the full experience.
               </p>
             </div>
 
@@ -182,7 +185,10 @@ export default function HomePage() {
         </section>
 
         {/* 4. SERVICES (Exact 5 Confirmed Groups) */}
-        <section id="services" className="scroll-mt-24 border-t border-[var(--kv-border)] py-20 sm:py-24">
+        <section
+          id="services"
+          className="scroll-mt-24 border-t border-[var(--kv-border)] py-20 sm:py-24"
+        >
           <div className="mx-auto max-w-6xl px-6">
             <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
@@ -238,9 +244,7 @@ export default function HomePage() {
                   <span className="font-mono text-xs font-semibold tracking-wider uppercase text-white/80">
                     Custom Scope
                   </span>
-                  <h3 className="font-display mt-4 text-2xl font-bold">
-                    Need something tailored?
-                  </h3>
+                  <h3 className="font-display mt-4 text-2xl font-bold">Need something tailored?</h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-white/90">
                     Share your goals and constraints — we will map out a realistic structure and
                     timeline together.
@@ -369,7 +373,10 @@ export default function HomePage() {
         </section>
 
         {/* 8. CONTACT CALL-TO-ACTION */}
-        <section id="contact" className="scroll-mt-24 border-t border-[var(--kv-border)] py-20 sm:py-24">
+        <section
+          id="contact"
+          className="scroll-mt-24 border-t border-[var(--kv-border)] py-20 sm:py-24"
+        >
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 lg:grid-cols-12">
             <div className="flex flex-col justify-between lg:col-span-5">
               <div>

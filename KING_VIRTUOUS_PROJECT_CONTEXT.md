@@ -2011,8 +2011,8 @@ inspection.
 ## 20.2 Phase tracker
 
 -   [x] Phase 1 --- Project foundation *(Completed — local monorepo, packages, apps, tests, builds, and `workerd` runtime verified; Neon migration applied; local and deployed API `/health` report `database: "connected"`; web Worker deployed and live `/`, `/admin`, `/api/health`, and unknown-route responses verified.)*
--   [ ] Phase 2 --- Authentication and security *(Better Auth implementation, Neon migration, first-owner provisioning, local sign-in/TOTP, production deployment, and production sign-in verified by the owner on 2027-01-01. Final recovery-code and unauthenticated-access checks remain.)*
--   [ ] Phase 3 --- Public website
+-   [ ] Phase 2 --- Authentication and security *(Better Auth implementation, Neon migration, first-owner provisioning, local sign-in/TOTP, production deployment, production sign-in, and signed-out admin rejection verified. Verify recovery-code use before marking Phase 2 complete.)*
+-   [ ] Phase 3 --- Public website *(In progress: refining the portfolio selection and adding live project previews.)*
 -   [ ] Phase 4 --- Admin business management
 -   [ ] Phase 5 --- Sales and finance
 -   [ ] Phase 6 --- CMS, blog, and media
@@ -2042,16 +2042,18 @@ These are planning completions, not implementation completions.
 
 ## 20.4 Current work
 
-**Current phase:** Phase 2 Authentication and Security, approved by the owner on 2026-12-26. Local authentication and the production sign-in flow are verified; final recovery-code and unauthenticated-access checks remain.
+**Current phase:** Phase 3 Public Website is in progress following owner-approved profile and portfolio updates. The public portfolio now retains ELEVARO, SnapHire AI, Nigeria University Guide, and Movie Watchlist, uses embedded live previews with full-project links, and excludes the retired SETML Website, Calendar Check App, VicGraphics Portfolio, Personal Portfolio v1, and graphic-design archive. Phase 2 local/production authentication and signed-out admin rejection are verified; one recovery-code check remains.
 
 **Completed task:** Phase 1 foundation and public landing page implemented and verified. Typecheck, lint, tests, production builds, local `workerd` routes, Neon migration, local/deployed API database health, and deployed web routes all passed. The web Worker is at `https://king-virtuous.kingvirtuous.workers.dev`.
 
 **Phase 2 checkpoint:** Better Auth 1.7.32 is implemented. The API mounts Better Auth through Hono and uses Drizzle with the existing Neon HTTP driver; public sign-up is disabled. The web app proxies auth and admin-session requests same-origin through a Cloudflare service binding to keep browser session cookies first-party. The reviewed migration `0001_tiny_wendell_rand.sql` has been applied to Neon, the first owner has been provisioned, local password sign-in plus TOTP enrollment/verification are complete, and the owner has verified production sign-in. Recovery codes are generated during enrollment; verify one-time recovery and unauthenticated-access behavior before marking Phase 2 complete. Email-based password recovery remains deferred until a sender is configured.
 
+**Phase 3 checkpoint:** The owner updated the public positioning to Full-Stack Developer & UI/UX Designer and provided the ELEVARO live storefront (`https://elevaro.vercel.app/`) as a newly built e-commerce project. Its owner-confirmed stack is Next.js, TypeScript, Tailwind CSS, PostgreSQL, Neon, and Drizzle ORM. The owner later requested removing graphic-design/flyer portfolio material and the SETML, Calendar Check, and older personal portfolio entries; VicGraphics was also removed as a graphic-design showcase. Keep UI/UX design positioning and interface-design services. Project cards use embedded previews with a direct link to open each full live site; some external sites may prevent iframe embedding.
+
 ## 20.5 Next actions
 
-1.  Verify one recovery code and confirm unauthenticated requests are denied; keep public sign-up disabled.
-2.  After the final Phase 2 checks pass, continue Phase 3 --- Public website, with the updated full-stack developer and UI/UX designer positioning, approved content, and visual direction.
+1.  Verify one recovery code without sharing it; keep public sign-up disabled.
+2.  Continue Phase 3 with dedicated project case studies and the remaining agreed public-site sections, using owner-approved content and assets.
 3.  See `docs/decisions/ADR-0001-deployment-architecture.md` and `docs/operations/local-development.md` for deployment and local-development details.
 
 ------------------------------------------------------------------------

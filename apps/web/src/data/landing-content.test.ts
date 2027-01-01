@@ -4,6 +4,7 @@ import {
   INSIGHT_CATEGORIES,
   NAV_ITEMS,
   OWNER_PROFILE,
+  PORTFOLIO_FILTERS,
   PORTFOLIO_PROJECTS,
   SERVICE_OFFERINGS,
 } from "./landing-content.js";
@@ -36,5 +37,15 @@ describe("landing page content integrity", () => {
     for (const social of OWNER_PROFILE.socials) {
       expect(social.href.startsWith("https://")).toBe(true);
     }
+  });
+
+  it("keeps the selected projects while excluding removed and graphic-design work", () => {
+    expect(PORTFOLIO_PROJECTS.map((project) => project.id)).toEqual([
+      "elevaro",
+      "snaphire-ai",
+      "nigeria-university-guide",
+      "movie-watchlist",
+    ]);
+    expect(PORTFOLIO_FILTERS.map((filter) => filter.id)).not.toContain("design_brand");
   });
 });

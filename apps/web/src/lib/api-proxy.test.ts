@@ -41,4 +41,20 @@ describe("same-origin API proxy", () => {
     expect(response.status).toBe(503);
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  it("sends requests through the supplied Worker service binding", async () => {
+    vi.stubEnv("NEXT_PUBLIC_API_URL", "https://api.example");
+    const sendRequest = vi.fn().mockResolvedValue(new Response("ok"));
+    const request = new Request("https://site.example/api/auth/get-session", {
+      headers: { Origin: "https://site.example" },
+    });
+
+    const response = await proxyApiRequest(request, sendRequest);
+    const forwardedRequest = sendRequest.mock.calls[0]?.[0];
+
+    expect(response.status).toBe(200);
+    expect(sendRequest).toHaveBeenCalledOnce();
+    expect(forwardedRequest.url).toBe("https://api.example/api/auth/get-session");
+    expect(forwardedRequest.headers.get("origin")).toBe("https://site.example");
+  });
 });

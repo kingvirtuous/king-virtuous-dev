@@ -1,4 +1,7 @@
-export async function proxyApiRequest(request: Request): Promise<Response> {
+export async function proxyApiRequest(
+  request: Request,
+  sendRequest: (request: Request) => Promise<Response> = fetch,
+): Promise<Response> {
   const configuredApiUrl =
     process.env.NEXT_PUBLIC_API_URL ??
     (process.env.NODE_ENV === "development"
@@ -39,5 +42,5 @@ export async function proxyApiRequest(request: Request): Promise<Response> {
     init.duplex = "half";
   }
 
-  return fetch(new Request(target, init));
+  return sendRequest(new Request(target, init));
 }

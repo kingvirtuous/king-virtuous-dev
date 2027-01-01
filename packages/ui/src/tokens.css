@@ -1,0 +1,69 @@
+/**
+ * King Virtuous Design System Tokens
+ *
+ * Confirmed brand direction:
+ * - Vibrant, modern, premium personal brand
+ * - Pink and orange primary palette with complementary supporting tones
+ * - Public website: light and dark themes
+ * - Admin dashboard: light theme only
+ */
+
+:root {
+  /* Core Brand Palette — Pink & Orange + Complementary Accent */
+  --kv-pink-400: #f472b6;
+  --kv-pink-500: #ec4899;
+  --kv-pink-600: #db2777;
+  --kv-rose-500: #f43f5e;
+  --kv-orange-400: #fb923c;
+  --kv-orange-500: #f97316;
+  --kv-orange-600: #ea580c;
+  --kv-violet-500: #8b5cf6;
+  --kv-gradient-brand: linear-gradient(135deg, #ec4899 0%, #f43f5e 48%, #f97316 100%);
+  --kv-gradient-brand-soft: linear-gradient(
+    135deg,
+    rgba(236, 72, 153, 0.14) 0%,
+    rgba(249, 115, 22, 0.14) 100%
+  );
+
+  /* Light Theme Semantic Tokens (Default Public & Light-Only Admin) */
+  --kv-bg: #fffdfb;
+  --kv-bg-subtle: #fff7f5;
+  --kv-surface: #ffffff;
+  --kv-surface-muted: #f8f1f4;
+  --kv-surface-glass: rgba(255, 255, 255, 0.82);
+  --kv-border: #eedce4;
+  --kv-border-strong: #dfbccc;
+  --kv-text: #140d16;
+  --kv-text-muted: #5c4b58;
+  --kv-accent-primary: #db2777;
+  --kv-accent-secondary: #ea580c;
+  --kv-focus-ring: #ec4899;
+
+  /* Status Tokens */
+  --kv-success: #16a34a;
+  --kv-warning: #d97706;
+  --kv-danger: #dc2626;
+  --kv-info: #2563eb;
+
+  /* Radius & Elevation */
+  --kv-radius-sm: 0.5rem;
+  --kv-radius-md: 0.875rem;
+  --kv-radius-lg: 1.5rem;
+  --kv-radius-pill: 9999px;
+}
+
+/* Public Website Dark Theme (never applied to /admin) */
+[data-theme="dark"] {
+  --kv-bg: #0b080d;
+  --kv-bg-subtle: #120d16;
+  --kv-surface: #17111c;
+  --kv-surface-muted: #221929;
+  --kv-surface-glass: rgba(23, 17, 28, 0.78);
+  --kv-border: #2f2338;
+  --kv-border-strong: #463354;
+  --kv-text: #fcf7fb;
+  --kv-text-muted: #b8a5b5;
+  --kv-accent-primary: #f472b6;
+  --kv-accent-secondary: #fb923c;
+  --kv-focus-ring: #f472b6;
+}

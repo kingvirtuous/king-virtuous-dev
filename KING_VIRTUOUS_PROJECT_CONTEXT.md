@@ -20,10 +20,10 @@
   Document status                     Initial project context and
                                       requirements baseline
 
-  Planning status                     Planning completed; implementation
-                                      awaits explicit owner approval
+  Planning status                     Phase 1 approved and in progress
+                                      (local foundation verified)
 
-  Last context update                 2026-11-28
+  Last context update                 2026-12-26
 
   Business timezone                   `Africa/Lagos` (WAT, UTC+1)
 
@@ -86,8 +86,8 @@ Never mark a feature completed merely because it is specified here.
 ## 2.1 What King Virtuous is
 
 King Virtuous is a personal brand and professional portfolio for a
-**Developer & Designer**, combined with a private, single-administrator
-business-management dashboard.
+**Full-Stack Developer and UI/UX Designer**, combined with a private,
+single-administrator business-management dashboard.
 
 It is not intended to be presented as a generic web-development agency.
 The public website should communicate the owner's professional identity,
@@ -1681,10 +1681,9 @@ Rules:
   Topic             Current decision / Status            Notes
                     direction                            
   ----------------- ------------------ ----------------- -----------------
-  Brand model       Personal brand,    Confirmed         Public
-                    not agency                           positioning:
-                                                         Developer &
-                                                         Designer
+  Brand model       Personal brand,    Confirmed         Public positioning:
+                    not agency                           Full-Stack Developer
+                                                         & UI/UX Designer
 
   Public/admin      Public website     Confirmed         One connected
   experience        plus private admin                   platform
@@ -2004,15 +2003,15 @@ inspection.
   ------------------------------ ----------------------------------
   Requirements and planning      Completed
   Central system specification   Prepared
-  Implementation approval        Awaiting explicit owner approval
-  Repository inspection          Not recorded in this document
-  Code implementation            Not started / not verified
-  Deployment                     Not started / not verified
+  Implementation approval        Phase 1 approved by owner
+  Repository inspection          Completed (branch `upgrading`)
+  Code implementation            Phase 1 foundation and public landing page implemented; Phase 2 authentication, Neon migration, first-owner provisioning, and local TOTP sign-in completed
+  Deployment                     Phase 1 API and web Workers deployed; Phase 2 authentication changes still need production secrets, deployment, and smoke tests
 
 ## 20.2 Phase tracker
 
--   [ ] Phase 1 --- Project foundation
--   [ ] Phase 2 --- Authentication and security
+-   [x] Phase 1 --- Project foundation *(Completed — local monorepo, packages, apps, tests, builds, and `workerd` runtime verified; Neon migration applied; local and deployed API `/health` report `database: "connected"`; web Worker deployed and live `/`, `/admin`, `/api/health`, and unknown-route responses verified.)*
+-   [ ] Phase 2 --- Authentication and security *(Better Auth implementation, Neon migration, first-owner provisioning, local sign-in/TOTP, production deployment, and production sign-in verified by the owner on 2027-01-01. Final recovery-code and unauthenticated-access checks remain.)*
 -   [ ] Phase 3 --- Public website
 -   [ ] Phase 4 --- Admin business management
 -   [ ] Phase 5 --- Sales and finance
@@ -2043,22 +2042,17 @@ These are planning completions, not implementation completions.
 
 ## 20.4 Current work
 
-**Current phase:** Pre-implementation / awaiting explicit approval.
+**Current phase:** Phase 2 Authentication and Security, approved by the owner on 2026-12-26. Local authentication and the production sign-in flow are verified; final recovery-code and unauthenticated-access checks remain.
 
-**Current task:** Create and maintain this project context file.
+**Completed task:** Phase 1 foundation and public landing page implemented and verified. Typecheck, lint, tests, production builds, local `workerd` routes, Neon migration, local/deployed API database health, and deployed web routes all passed. The web Worker is at `https://king-virtuous.kingvirtuous.workers.dev`.
 
-**Implementation task:** None authorised yet.
+**Phase 2 checkpoint:** Better Auth 1.7.32 is implemented. The API mounts Better Auth through Hono and uses Drizzle with the existing Neon HTTP driver; public sign-up is disabled. The web app proxies auth and admin-session requests same-origin through a Cloudflare service binding to keep browser session cookies first-party. The reviewed migration `0001_tiny_wendell_rand.sql` has been applied to Neon, the first owner has been provisioned, local password sign-in plus TOTP enrollment/verification are complete, and the owner has verified production sign-in. Recovery codes are generated during enrollment; verify one-time recovery and unauthenticated-access behavior before marking Phase 2 complete. Email-based password recovery remains deferred until a sender is configured.
 
 ## 20.5 Next actions
 
-1.  Owner reviews and saves this document in the repository root.
-2.  Owner grants explicit approval when ready to begin implementation.
-3.  First implementation session inspects existing repositories and
-    current project assets.
-4.  Verify the free-tier and runtime architecture with a small proof of
-    concept.
-5.  Update this tracker with actual findings before proceeding through
-    Phase 1.
+1.  Verify one recovery code and confirm unauthenticated requests are denied; keep public sign-up disabled.
+2.  After the final Phase 2 checks pass, continue Phase 3 --- Public website, with the updated full-stack developer and UI/UX designer positioning, approved content, and visual direction.
+3.  See `docs/decisions/ADR-0001-deployment-architecture.md` and `docs/operations/local-development.md` for deployment and local-development details.
 
 ------------------------------------------------------------------------
 

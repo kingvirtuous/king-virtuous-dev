@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+legacy/
+
+# Environment & Secrets (NEVER commit real secrets)
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.envrc
+.envrc.*
+
+# Build outputs
+dist/
+.next/
+.open-next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+
+# Cloudflare Wrangler
+.wrangler/
+
+# OS & Editor temporary files
+.DS_Store
+Thumbs.db
+~$*
+*.swp
+*.swo
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

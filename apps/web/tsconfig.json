@@ -1,0 +1,12 @@
+{
+  "extends": "@king-virtuous/config/tsconfig/react.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowJs": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "next.config.ts", "vite.config.ts"],
+  "exclude": ["node_modules"]
+}

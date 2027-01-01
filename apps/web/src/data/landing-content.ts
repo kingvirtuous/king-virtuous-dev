@@ -20,18 +20,18 @@ export const NAV_ITEMS: readonly NavItem[] = [
 
 export const OWNER_PROFILE = {
   brandName: "King Virtuous",
-  roleLabel: "Developer & Designer",
+  roleLabel: "Full-Stack Developer & UI/UX Designer",
   location: "FUTA, Akure, Ondo State, Nigeria",
   email: "kingvirtuous08@gmail.com",
   phoneDisplay: "+234 (0) 913 780 7315",
   phoneHref: "tel:+2349137807315",
   whatsappHref: "https://wa.me/2349137807315",
-  heroHeadline: "Crafting thoughtful web applications & distinctive visual identities.",
+  heroHeadline: "Building full-stack applications, websites, and thoughtful user experiences.",
   heroSummary:
-    "I am King Virtuous — a web developer, graphic designer, and Data Science undergraduate at FUTA building responsive web experiences and brand systems with clean code and purposeful UI.",
+    "I am King Virtuous — a full-stack developer and UI/UX designer building web applications and websites, and shaping clear, intuitive digital experiences. I also create visual design work and study Data Science at FUTA.",
   aboutParagraphs: [
-    "I combine frontend engineering and visual design to build websites and web applications that feel intentional, fast, and easy to use on every screen size.",
-    "Alongside studying Data Science at the Federal University of Technology, Akure (FUTA), I continue expanding my full-stack engineering foundations across TypeScript, APIs, and relational databases while crafting visual brand identities.",
+    "I bring full-stack development and UI/UX design together to build websites and applications that are functional, responsive, and easy to use.",
+    "Alongside studying Data Science at the Federal University of Technology, Akure (FUTA), I design interfaces and build end-to-end web experiences, from the frontend to application logic and data.",
   ],
   socials: [
     { label: "GitHub", href: "https://github.com/kingvirtuous" },
@@ -271,8 +271,8 @@ export const TECHNOLOGY_GROUPS: readonly TechGroup[] = [
     items: ["Figma", "Adobe Photoshop", "Canva", "UI/UX Design", "Brand Identity"],
   },
   {
-    label: "Expanding Backend & Data",
-    note: "Actively building & learning",
+    label: "Full-Stack Development",
+    note: "End-to-end web applications",
     items: ["TypeScript", "Node.js", "Hono", "PostgreSQL", "Drizzle ORM", "Cloudflare Workers"],
   },
 ] as const;

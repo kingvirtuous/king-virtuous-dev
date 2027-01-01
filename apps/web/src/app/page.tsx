@@ -50,8 +50,8 @@ export default function HomePage() {
               </div>
 
               <h1 className="font-display mt-6 text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl lg:text-6xl">
-                Building <span className="kv-gradient-text">modern web apps</span> &amp; distinctive
-                brand experiences.
+                Building <span className="kv-gradient-text">full-stack applications</span>,
+                websites &amp; intuitive digital experiences.
               </h1>
 
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--kv-text-muted)] sm:text-lg">
@@ -113,8 +113,8 @@ export default function HomePage() {
                   </div>
 
                   <div className="flex items-center justify-between text-xs text-white/90">
-                    <span>Frontend &amp; UI/UX</span>
-                    <span>Brand Identity</span>
+                    <span>Full-Stack Development</span>
+                    <span>UI/UX Design</span>
                   </div>
                 </div>
               </div>

@@ -3,13 +3,13 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "King Virtuous — Developer & Designer",
+  title: "King Virtuous — Full-Stack Developer & UI/UX Designer",
   description:
-    "Personal portfolio and web engineering studio of King Virtuous — building modern web applications, business websites, and visual brand identities.",
+    "Portfolio of King Virtuous, a full-stack developer and UI/UX designer building web applications and websites with thoughtful, user-friendly interfaces.",
   openGraph: {
-    title: "King Virtuous — Developer & Designer",
+    title: "King Virtuous — Full-Stack Developer & UI/UX Designer",
     description:
-      "Modern web applications, business websites, e-commerce, and brand design by King Virtuous.",
+      "Full-stack web applications, websites, and thoughtful UI/UX design by King Virtuous.",
     type: "website",
   },
 };
